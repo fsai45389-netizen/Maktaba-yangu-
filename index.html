@@ -3,127 +3,96 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Maktaba Yangu - Vitabu vya Biashara Tanzania</title>
-<link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#0f766e">
+<title>Maktaba Yangu - Vitabu vya Watanzania</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui}
-body{background:#f8fafc;color:#111}
-header{background:#0f766e;color:#fff;padding:22px 16px;text-align:center}
-header h1{font-size:28px}
-header p{opacity:.9;margin-top:6px}
-.search{padding:14px;background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.08)}
-.search input{width:100%;padding:13px;border:2px solid #0f766e;border-radius:12px;font-size:16px}
+body{background:#f8fafc;color:#111;padding-bottom:40px}
+header{background:#0f766e;color:#fff;padding:24px 16px;text-align:center;border-radius:0 0 20px 20px}
+header h1{font-size:30px}
+header p{opacity:.9;margin-top:8px;font-size:14px;line-height:1.5}
+.hero{background:#fff;margin:14px;padding:16px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.hero b{color:#0f766e}
+.hero div{margin-top:10px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center;font-size:12px}
+.hero div span{background:#f0fdfa;padding:8px;border-radius:10px}
+.search{padding:0 14px;position:sticky;top:8px;z-index:10}
+.search input{width:100%;padding:14px;border:2px solid #0f766e;border-radius:14px;font-size:16px;background:#fff}
 .cats{display:flex;gap:8px;overflow-x:auto;padding:12px 14px}
-.cats button{white-space:nowrap;padding:8px 14px;border-radius:20px;border:1px solid #0f766e;background:#fff;cursor:pointer}
+.cats button{white-space:nowrap;padding:9px 15px;border-radius:20px;border:1px solid #0f766e;background:#fff;cursor:pointer;font-weight:600}
 .cats button.active{background:#0f766e;color:#fff}
-.grid{padding:10px 14px 30px;display:grid;gap:14px}
-.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
-.card h3{font-size:18px}
-.badge{display:inline-block;background:#fef3c7;color:#92400e;padding:4px 8px;border-radius:8px;font-size:12px;margin:8px 0}
-.card p{font-size:14px;color:#475569;line-height:1.5}
-.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.btn{padding:11px;border-radius:10px;border:none;font-weight:700;cursor:pointer;font-size:13px}
-.b1{background:#0f766e;color:#fff}.b2{background:#e0f2fe}.b3{background:#111;color:#fff}.b4{background:#fde68a}
+.grid{padding:4px 14px;display:grid;gap:14px}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.card h3{font-size:19px;line-height:1.3}
+.meta{color:#64748b;font-size:12px;margin:6px 0}
+.badge{display:inline-block;background:#fef3c7;color:#92400e;padding:4px 9px;border-radius:8px;font-size:11px;font-weight:700;margin-bottom:8px}
+.learn{background:#f0fdfa;padding:12px;border-radius:12px;font-size:14px;line-height:1.6}
+.learn b{color:#0f766e}
+.btn{width:100%;padding:14px;border-radius:12px;border:none;font-weight:800;margin-top:8px;font-size:15px;cursor:pointer}
+.b1{background:#0f766e;color:#fff}
+.b2{background:#111;color:#fff}
+.b3{background:#e0f2fe;color:#111}
 #reader{position:fixed;inset:0;background:#fff;display:none;z-index:99;flex-direction:column}
-#readerTop{background:#0f766e;color:#fff;padding:14px;display:flex;justify-content:space-between}
-#readerBody{padding:18px;overflow:auto;line-height:1.7;white-space:pre-wrap}
-footer{text-align:center;padding:20px;color:#64748b;font-size:13px}
+#readerTop{background:#0f766e;color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center}
+#readerBody{padding:20px;overflow:auto;line-height:1.8;white-space:pre-wrap;font-size:15px}
+footer{text-align:center;padding:20px;color:#64748b;font-size:12px;line-height:1.6}
 </style>
 </head>
 <body>
-<header><h1>📚 Maktaba Yangu</h1><p>Muhtasari wa Kiswahili + Vitabu Kamili. Soma Online au Pakua.</p></header>
-<div class="search"><input id="search" placeholder="Tafuta kitabu... mfano: Think and Grow Rich" oninput="filterBooks()"></div>
+<header><h1>📚 Maktaba Yangu</h1><p>Si dampo la PDF. Ni Mwalimu wako wa Biashara.<br>Soma Muhtasari Kiswahili dakika 5, halafu chukua Kitabu.</p></header>
+<div class="hero">
+<b>🎯 UNA TATIZO GANI LEO?</b>
+<div><span>💰 Nataka Mtaji</span><span>💡 Nataka Wazo</span><span>🧠 Nataka Nidhamu</span></div>
+<p style="font-size:13px;color:#475569;margin-top:10px">Chagua kitabu hapa chini. Kila kitabu kina: <b>Muhtasari + Mfano wa Tanzania + Hatua 1 ya Leo.</b></p>
+</div>
+<div class="search"><input id="search" placeholder="Tafuta... mfano: pesa, nidhamu, wazo" oninput="filterBooks()"></div>
 <div class="cats" id="cats"></div>
 <div class="grid" id="grid"></div>
-<div id="reader"><div id="readerTop"><b id="rTitle"></b><button onclick="closeReader()" style="background:#fff;border:none;padding:6px 12px;border-radius:8px">Funga ✕</button></div><div id="readerBody"></div></div>
+<div id="reader"><div id="readerTop"><b id="rTitle"></b><button onclick="closeReader()" style="background:#fff;border:none;padding:7px 14px;border-radius:8px;font-weight:700">Funga ✕</button></div><div id="readerBody"></div></div>
 <script>
 const books=[
-{id:1,cat:"How to Think",title:"Think and Grow Rich",author:"Napoleon Hill",desc:"Jinsi mawazo yanavyogeuka kuwa utajiri. Somo la nidhamu na malengo.",summary:"MUHTASARI - THINK AND GROW RICH\n\nSOMO 1: Desire - Tambua unachotaka kwa namba.\nSio 'nataka pesa'. Ni 'nataka Tsh 5M kwa miezi 6 kwa kuuza nini?'\n\nSOMO 2: Faith - Jiamini kabla hujapata matokeo.\n\nSOMO 3: Action - Andika mpango na ufanye kila siku.\n\nMFANO WA TANZANIA: Mama Ntilie anayetaka duka. Kwanza anaandika lengo, halafu anaweka Tsh 2000 kila siku.\n\nHATUA YA LEO: Andika lengo lako 1 kwa namba na tarehe."},
-{id:2,cat:"Biashara",title:"Zero to One",author:"Peter Thiel",desc:"Usikopi biashara za wengine. Tengeneza kitu kipya.",summary:"MUHTASARI - ZERO TO ONE\n\nSOMO 1: Usikopi. Kama kuna maduka 10 ya nguo, usifungue la 11. Tafuta kitu kipya.\n\nSOMO 2: Monopoly ndogo. Anza na soko dogo sana unaloweza kulishinda. Mfano: wanafunzi 100 wa chuo kimoja.\n\nSOMO 3: Siri. Kila biashara kubwa inaanza na siri ambayo watu wengi hawaamini.\n\nMFANO WA TANZANIA: Badala ya kuuza viazi kama wote, uza viazi vilivyomenywa na kupakiwa tayari kwa wanafunzi.\n\nHATUA YA LEO: Andika siri 1 uliyonayo kuhusu wateja wako."},
-{id:3,cat:"Ujasiriamali",title:"The Lean Startup",author:"Eric Ries",desc:"Anza biashara bila mtaji mkubwa. Jaribu kwanza wiki 1.",summary:"MUHTASARI - LEAN STARTUP\n\nSOMO 1: Jenga - Pima - Jifunze. Usitengeneze bidhaa kamili. Tengeneza sampuli ndogo.\n\nSOMO 2: Uza kabla hujatengeneza. Kama watu 10 hawalipi, usitengeneze.\n\nSOMO 3: Pivot. Kama haifanyi kazi, badilisha wateja au bidhaa haraka.\n\nMFANO WA TANZANIA: Kabla hujafungua duka, post picha WhatsApp status. Kama watu 20 wanauliza bei, fungua.\n\nHATUA YA LEO: Post bidhaa yako 1 leo status."},
-{id:4,cat:"Uchumi",title:"Psychology of Money",author:"Morgan Housel",desc:"Utajiri ni tabia, sio akili. Jinsi ya kuweka akiba na kuvumilia.",summary:"MUHTASARI - PSYCHOLOGY OF MONEY\n\nSOMO 1: Utajiri ni kile usichokitumia. Pesa unayoonyesha sio utajiri.\n\nSOMO 2: Muda ni silaha kubwa. Tsh 10,000 kila wiki kwa miaka 10 inashinda bahati.\n\nSOMO 3: Usilinganishe. Kila mtu ana mchezo wake.\n\nMFANO WA TANZANIA: Bodaboda anayeweka 5000 kila siku anaweza kuwa na mtaji wa duka baada ya mwaka 1.\n\nHATUA YA LEO: Weka akiba 2000 leo."},
-{id:5,cat:"Creativity",title:"Atomic Habits",author:"James Clear",desc:"Badilisha maisha kwa hatua ndogo 1% kila siku.",summary:"MUHTASARI - ATOMIC HABITS\n\nSOMO 1: Mfumo > Malengo. Usiseme 'nitajiri'. Sema 'nitaweka 2000 kila siku saa 12'.\n\nSOMO 2: Fanya iwe rahisi. Weka kitabu mezani, sio kabatini.\n\nSOMO 3: Usikose mara 2 mfululizo.\n\nMFANO WA TANZANIA: Soma kurasa 5 za muhtasari kila asubuhi kabla ya simu.\n\nHATUA YA LEO: Soma kurasa 2 sasa."},
-{id:6,cat:"Innovation",title:"Business Adventures",author:"John Brooks",desc:"Hadithi 12 za kweli za kampuni kubwa zilivyokaribia kufa na kurudi.",summary:"MUHTASARI - BUSINESS ADVENTURES\n\nSOMO 1: Kila biashara kubwa ina siku mbaya. Xerox ilikaribia kufa mara 3.\n\nSOMO 2: Wateja ndio kila kitu. Ford Edsel ilifeli kwa sababu hawakuwasikiliza wateja.\n\nSOMO 3: Uvumilivu unalipa. Kampuni zinazodumu ni zinazovumilia.\n\nMFANO WA TANZANIA: Kama wateja 5 wamekataa bidhaa yako, sio mwisho. Uliza kwanini na rekebisha.\n\nHATUA YA LEO: Uliza mteja 1 'nini nikiboreshe?'"}
+{id:1,cat:"Biashara",title:"Zero to One",author:"Peter Thiel",time:"Dakika 5",pages:"Muhtasari kurasa 3",learn:"UTAJIFUNZA:\n• Kwanini usikopi biashara za wengine\n• Jinsi ya kuanza na soko dogo sana\n• Mfano: Viazi vilivyomenywa kwa wanafunzi",summary:"ZERO TO ONE - MUHTASARI KAMILI\n\n1. USIKOPI\nKama kuna maduka 10 ya nguo Kariakoo, usifungue la 11. Tafuta kitu kipya kidogo.\n\n2. ANZA NDOGO, SHINDA KABISA\nUsianze na Tanzania nzima. Anza na wanafunzi 100 wa chuo kimoja. Ukiwashinda hao, panuka.\n\n3. MFANO WA TANZANIA\nBadala ya kuuza viazi kama wote, uza viazi vilivyomenywa na kupakiwa tayari kwa wanafunzi wenye haraka.\n\n✅ HATUA YA LEO:\nAndika siri 1 uliyonayo kuhusu wateja wako ambayo wengine hawaijui."},
+{id:2,cat:"Ujasiriamali",title:"The Lean Startup",author:"Eric Ries",time:"Dakika 5",pages:"Muhtasari kurasa 3",learn:"UTAJIFUNZA:\n• Jinsi ya kuanza biashara bila mtaji mkubwa\n• Uza kabla hujatengeneza\n• Mfano: Uza WhatsApp Status kwanza",summary:"LEAN STARTUP - MUHTASARI KAMILI\n\n1. JENGA NDOGO - PIMA - JIFUNZE\nUsitengeneze bidhaa kamili. Tengeneza sampuli 1.\n\n2. UZA KABLA HUJATENGENEZA\nKama watu 10 hawalipi, usitengeneze. Post picha WhatsApp Status. Kama watu 20 wanauliza bei, ndio fungua.\n\n✅ HATUA YA LEO:\nPost bidhaa yako 1 leo Status na bei yake."},
+{id:3,cat:"Uchumi",title:"Psychology of Money",author:"Morgan Housel",time:"Dakika 4",pages:"Muhtasari kurasa 2",learn:"UTAJIFUNZA:\n• Utajiri ni tabia, sio akili\n• Jinsi ya kuweka akiba Tsh 2000 kila siku\n• Kwanini usijilinganishe na wengine",summary:"PSYCHOLOGY OF MONEY - MUHTASARI KAMILI\n\n1. UTAJIRI NI KILE USICHOKITUMIA\nPesa unayoonyesha sio utajiri. Utajiri ni akiba.\n\n2. MUDA NI SILAHA\nTsh 10,000 kila wiki kwa miaka 10 inashinda bahati.\n\n3. MFANO WA TANZANIA\nBodaboda anaweka 5000 kila siku, baada ya mwaka 1 ana mtaji wa duka.\n\n✅ HATUA YA LEO:\nWeka akiba 2000 leo, sasa hivi."},
+{id:4,cat:"How to Think",title:"Think and Grow Rich",author:"Napoleon Hill",time:"Dakika 5",pages:"Muhtasari kurasa 3",learn:"UTAJIFUNZA:\n• Kuweka lengo kwa namba na tarehe\n• Nidhamu ya kila siku\n• Mfano: Mama Ntilie wa duka",summary:"THINK AND GROW RICH - MUHTASARI KAMILI\n\n1. DESIRE - TAMBUA KWA NAMBA\nSio 'nataka pesa'. Ni 'nataka Tsh 5M kwa miezi 6 kwa kuuza nini?'\n\n2. FAITH - JIAMINI\nJiamini kabla hujapata matokeo.\n\n3. ACTION - FANYA KILA SIKU\nAndika mpango na ufanye hatua 1 kila siku.\n\n✅ HATUA YA LEO:\nAndika lengo lako 1 kwa namba na tarehe."},
+{id:5,cat:"Creativity",title:"Atomic Habits",author:"James Clear",time:"Dakika 4",pages:"Muhtasari kurasa 2",learn:"UTAJIFUNZA:\n• Kubadilisha maisha kwa 1% kila siku\n• Kufanya tabia njema iwe rahisi\n• Mfano: Soma kurasa 5 asubuhi",summary:"ATOMIC HABITS - MUHTASARI KAMILI\n\n1. MFUMO > MALENGO\nUsiseme 'nitajiri'. Sema 'nitaweka 2000 kila siku saa 12'.\n\n2. FANYA IWE RAHISI\nWeka kitabu mezani, sio kabatini.\n\n3. USIKOSE MARA 2\nUkikosa leo, kesho lazima ufanye.\n\n✅ HATUA YA LEO:\nSoma kurasa 2 za muhtasari huu sasa."},
+{id:6,cat:"Innovation",title:"Where Good Ideas Come From",author:"Steven Johnson",time:"Dakika 5",pages:"Muhtasari kurasa 3",learn:"UTAJIFUNZA:\n• Mawazo makubwa yanatoka wapi\n• Jinsi ya kuchanganya mawazo mawili\n• Mfano: M-Pesa + bodaboda",summary:"WHERE GOOD IDEAS COME FROM - MUHTASARI KAMILI\n\n1. MAWAZO HAYAJI GAFLA\nYanakuja baada ya kuona matatizo mengi.\n\n2. CHANGANYA MAWAZO MAWILI\nM-Pesa + Bodaboda = Huduma ya kutuma pesa haraka.\n\n3. MFANO WA TANZANIA\nTatizo + kitu kilichopo = biashara mpya.\n\n✅ HATUA YA LEO:\nAndika matatizo 3 unayoyaona mtaani kwako."},
+{id:7,cat:"Constructive",title:"Rework",author:"Jason Fried",time:"Dakika 4",pages:"Muhtasari kurasa 2",learn:"UTAJIFUNZA:\n• Kuanza biashara bila ofisi kubwa\n• Kwanini mpango mrefu ni kupoteza muda\n• Kuanza na kile ulichonacho",summary:"REWORK - MUHTASARI KAMILI\n\n1. ANZA NA ULICHONACHO\nHuhitaji ofisi, huhitaji mkopo. Anza na simu yako.\n\n2. PANGO MFUPI\nUsipange miaka 5. Panga wiki 1.\n\n✅ HATUA YA LEO:\nTumia kile ulichonacho leo kuanza."},
+{id:8,cat:"Biashara",title:"Business Adventures",author:"John Brooks",time:"Dakika 6",pages:"Muhtasari kurasa 3",learn:"UTAJIFUNZA:\n• Hadithi 12 za kampuni zilizokaribia kufa\n• Kwanini kusikiliza wateja ni kila kitu\n• Uvumilivu unalipa",summary:"BUSINESS ADVENTURES - MUHTASARI KAMILI\n\n1. KILA BIASHARA KUBWA INA SIKU MBAYA\nXerox ilikaribia kufa mara 3.\n\n2. WATEJA NDIO KILA KITU\nFord Edsel ilifeli kwa sababu hawakuwasikiliza wateja.\n\n✅ HATUA YA LEO:\nUliza mteja 1: 'Nini nikiboreshe?'"},
+{id:9,cat:"Uchumi",title:"Rich Dad Poor Dad",author:"Robert Kiyosaki",time:"Dakika 5",pages:"Muhtasari kurasa 3",learn:"UTAJIFUNZA:\n• Tofauti ya Mali na Madeni\n• Kwanini ajira peke yake haitoshi\n• Mfano: Boda ni mali au deni?",summary:"RICH DAD POOR DAD - MUHTASARI KAMILI\n\n1. MALI vs MADENI\nMali inakuingizia pesa. Deni inakutoa pesa. Gari la kuonyesha ni deni. Duka dogo ni mali.\n\n2. JIFUNZE KUHESABU PESA\nShule inafundisha kupata ajira, haifundishi kutunza pesa.\n\n3. MFANO WA TANZANIA\nUkinunua bodaboda na kuikodisha, ni mali. Ukinunua simu kubwa kwa mkopo, ni deni.\n\n✅ HATUA YA LEO:\nAndika vitu vyako 5 - ni mali au madeni?"},
+{id:10,cat:"Uchumi",title:"The Millionaire Next Door",author:"Thomas Stanley",time:"Dakika 5",pages:"Muhtasari kurasa 3",learn:"UTAJIFUNZA:\n• Matajiri wa kweli hawaonekani\n• Kuishi chini ya kipato chako\n• Mfano: Mfanyabiashara wa Kariakoo",summary:"THE MILLIONAIRE NEXT DOOR - MUHTASARI KAMILI\n\n1. MATAJIRI HAWAONEKANI\nWengi huvaa kawaida, hawaonyeshi. Wanaweka akiba, hawatumi kupita kipato.\n\n2. ISHI CHINI YA KIPATO\nKama unapata 500k, ishi kama unapata 300k. Tofauti 200k ni mtaji.\n\n✅ HATUA YA LEO:\nPunguza matumizi 1 ya kifahari wiki hii."},
+{id:11,cat:"Biashara",title:"Start With Why",author:"Simon Sinek",time:"Dakika 5",pages:"Muhtasari kurasa 3",learn:"UTAJIFUNZA:\n• Wateja wananunua kwanini, sio nini\n• Jinsi ya kujenga brand inayopendwa\n• Mfano: Duka linalosaidia wanafunzi",summary:"START WITH WHY - MUHTASARI KAMILI\n\n1. ANZA NA KWANINI\nWatu hawanunui unachouza, wananunua kwanini unauza. Apple inauza 'fikiria tofauti', sio kompyuta.\n\n2. MFANO WA TANZANIA\nDuka linalosema 'tunasaidia mama lishe kupata mtaji' linapendwa kuliko linalosema 'tunauza mchele'.\n\n✅ HATUA YA LEO:\nAndika kwanini biashara yako ipo, kwa sentensi 1."},
+{id:12,cat:"Biashara",title:"Good to Great",author:"Jim Collins",time:"Dakika 6",pages:"Muhtasari kurasa 3",learn:"UTAJIFUNZA:\n• Kwanini makampuni mazuri hayawi makubwa\n• Nidhamu kuliko bahati\n• Kuanza na watu sahihi",summary:"GOOD TO GREAT - MUHTASARI KAMILI\n\n1. WATU KWANZA, HALAFU MWELEKEO\nChagua watu sahihi kwanza, halafu waamue wapi mnaenda.\n\n2. NIDHAMU\nMakampuni makubwa sio ya bahati, ni ya nidhamu ya kila siku.\n\n✅ HATUA YA LEO:\nTathmini: Timu yako / rafiki zako wanakuvuta juu au chini?"},
+{id:13,cat:"How to Think",title:"The Art of War",author:"Sun Tzu",time:"Dakika 5",pages:"Muhtasari kurasa 3",learn:"UTAJIFUNZA:\n• Kujua wapinzani wako\n• Kushinda bila kupigana\n• Mfano: Ushindani wa maduka",summary:"THE ART OF WAR - MUHTASARI KAMILI\n\n1. MJUE ADUI WAKO\nTembelea maduka ya jirani. Jua bei zao, ubora wao, wateja wao.\n\n2. SHINDA BILA KUPIGANA\nUsiingie vita ya bei. Tafuta sehemu wengine hawapo.\n\n✅ HATUA YA LEO:\nTembelea mpinzani 1 leo, angalia anachofanya."},
+{id:14,cat:"How to Think",title:"Thinking, Fast and Slow",author:"Daniel Kahneman",time:"Dakika 6",pages:"Muhtasari kurasa 3",learn:"UTAJIFUNZA:\n• Ubongo una mifumo 2 ya kufikiria\n• Kwanini tunafanya maamuzi ya haraka mabaya\n• Mfano: Kununua kwa hisia",summary:"THINKING FAST AND SLOW - MUHTASARI KAMILI\n\n1. MFUMO 1: HARAKA, HISIA\nUnanunua kwa sababu umeiona. Unahisi unahitaji.\n\n2. MFUMO 2: POLEPOLE, AKILI\nUliza: 'Ninahitaji kweli? Nitaipata wapi bei nafuu?'\n\n✅ HATUA YA LEO:\nKabla hujanunua kitu kikubwa, subiri masaa 24."},
+{id:15,cat:"Constructive",title:"Deep Work",author:"Cal Newport",time:"Dakika 5",pages:"Muhtasari kurasa 3",learn:"UTAJIFUNZA:\n• Kufanya kazi bila simu masaa 2\n• Kwanini umakini ni pesa\n• Mfano: Kujenga biashara asubuhi",summary:"DEEP WORK - MUHTASARI KAMILI\n\n1. UMAKINI NI PESA\nWatu wengi wanapoteza siku kwenye WhatsApp na TikTok. Wewe fanya kazi masaa 2 bila simu, utashinda.\n\n2. PANGA MUDA WA KINA\nSaa 6-8 asubuhi ni bora kuliko usiku.\n\n✅ HATUA YA LEO:\nZima data masaa 1, fanya kazi 1 muhimu."},
+{id:16,cat:"Innovation",title:"The Innovator's Dilemma",author:"Clayton Christensen",time:"Dakika 6",pages:"Muhtasari kurasa 3",learn:"UTAJIFUNZA:\n• Kwanini makampuni makubwa yanafa\n• Kuanza na wateja wadogo waliosahaulika\n• Mfano: M-Pesa ilianza na maskini",summary:"THE INNOVATOR'S DILEMMA - MUHTASARI KAMILI\n\n1. MAKAMPUNI MAKUBWA HAYAONI WADOGO\nWanawadharau wateja wadogo. Hapo ndipo wewe unaingia.\n\n2. ANZA CHINI\nM-Pesa ilianza na watu wasio na benki. Sasa ni kubwa.\n\n✅ HATUA YA LEO:\nTafuta wateja ambao makampuni makubwa huwadharau."},
+{id:17,cat:"Creativity",title:"Steal Like an Artist",author:"Austin Kleon",time:"Dakika 4",pages:"Muhtasari kurasa 2",learn:"UTAJIFUNZA:\n• Kujifunza kwa kuiga halafu kubadilisha\n• Kwanini wazo jipya ni mchanganyiko\n• Mfano: Mchanganyiko wa biashara 2",summary:"STEAL LIKE AN ARTIST - MUHTASARI KAMILI\n\n1. HAKUNA WAZO JIPYA KABISA\nKila kitu ni mchanganyiko wa vitu viwili vilivyopo.\n\n2. IGA, HALAFU BADILISHA\nChukua wazo la mtu, weka ladha yako ya Kitanzania.\n\n✅ HATUA YA LEO:\nChukua biashara 2 unazopenda, zichanganye ziwe 1 mpya."},
+{id:18,cat:"Creativity",title:"The Creative Act",author:"Rick Rubin",time:"Dakika 5",pages:"Muhtasari kurasa 3",learn:"UTAJIFUNZA:\n• Ubunifu ni kuangalia, sio kutengeneza\n• Kuandika mawazo kila siku\n• Kutoogopa kukosea",summary:"THE CREATIVE ACT - MUHTASARI KAMILI\n\n1. UBUNIFU NI KUANGALIA\nTembea mtaani, angalia matatizo. Mawazo yako hapo.\n\n2. ANDIKA KILA SIKU\nDaftari dogo la mawazo ni silaha kubwa.\n\n✅ HATUA YA LEO:\nAndika mawazo 3 leo kwenye daftari / simu."},
+{id:19,cat:"Ujasiriamali",title:"How to Win Friends",author:"Dale Carnegie",time:"Dakika 5",pages:"Muhtasari kurasa 3",learn:"UTAJIFUNZA:\n• Jinsi ya kuwafanya wateja wakupende\n• Kusikiliza kuliko kuongea\n• Kuwaita watu kwa majina",summary:"HOW TO WIN FRIENDS - MUHTASARI KAMILI\n\n1. SIKILIZA ZAIDI\nWateja wanataka kusikilizwa, sio kuhubiriwa.\n\n2. MKUMBUKE MTEJA\nMwite kwa jina. Muulize familia yake. Atarudi.\n\n✅ HATUA YA LEO:\nMwite mteja 1 kwa jina lake leo."},
+{id:20,cat:"Constructive",title:"The Power of Habit",author:"Charles Duhigg",time:"Dakika 5",pages:"Muhtasari kurasa 3",learn:"UTAJIFUNZA:\n• Tabia inavyofanya kazi: Ishara - Kitendo - Zawadi\n• Kubadilisha tabia mbaya 1\n• Mfano: Tabia ya kuweka akiba",summary:"THE POWER OF HABIT - MUHTASARI KAMILI\n\n1. ISHARA - KITENDO - ZAWADI\nUkiona pesa (ishara), unaitumia (kitendo), unajisikia vizuri (zawadi). Badilisha kitendo.\n\n2. MFANO WA TANZANIA\nUkiona pesa, weka 2000 kwanza, halafu tumia iliyobaki.\n\n✅ HATUA YA LEO:\nWeka ishara: Kila ukipata pesa, weka akiba kwanza."}
 ];
-const allCats=["Yote","Biashara","Ujasiriamali","Uchumi","Creativity","Innovation","How to Think"];
+const allCats=["Yote","Biashara","Ujasiriamali","Uchumi","Creativity","Innovation","Constructive","How to Think"];
 let active="Yote";
 function renderCats(){document.getElementById("cats").innerHTML=allCats.map(c=>`<button class="${c===active?'active':''}" onclick="setCat('${c}')">${c}</button>`).join("");}
 function setCat(c){active=c;renderCats();filterBooks();}
-function filterBooks(){let q=document.getElementById("search").value.toLowerCase();let list=books.filter(b=>(active==="Yote"||b.cat===active)&&(b.title.toLowerCase().includes(q)||b.cat.toLowerCase().includes(q)));document.getElementById("grid").innerHTML=list.map(b=>`<div class="card"><h3>${b.title}</h3><div class="badge">${b.cat} • ${b.author}</div><p>${b.desc}</p><div class="btns"><button class="btn b1" onclick="readBook(${b.id},'summary')">📖 Soma Muhtasari Online</button><button class="btn b2" onclick="downloadBook(${b.id},'summary')">⬇️ Pakua Muhtasari</button><button class="btn b3" onclick="readBook(${b.id},'full')">📚 Soma Kitabu Online</button><button class="btn b4" onclick="downloadBook(${b.id},'full')">⬇️ Pakua Kitabu</button></div></div>`).join("") || "<p style='text-align:center;padding:20px'>Hakuna kitabu kilichopatikana. Jaribu neno lingine.</p>";}
-function readBook(id,type){let b=books.find(x=>x.id===id);document.getElementById("rTitle").innerText= type==='summary' ? b.title+" - Muhtasari" : b.title+" - Kitabu Kamili";document.getElementById("readerBody").innerText= type==='summary' ? b.summary : b.summary+"\n\n---\nHiki ni toleo la sampuli. Kitabu kamili kitakuwa hapa na kurasa zote. Kwa sasa soma muhtasari huu na utumie hatua ya leo.";document.getElementById("reader").style.display="flex";}
+function filterBooks(){
+let q=document.getElementById("search").value.toLowerCase();
+let list=books.filter(b=>(active==="Yote"||b.cat===active)&&(b.title.toLowerCase().includes(q)||b.cat.toLowerCase().includes(q)||b.learn.toLowerCase().includes(q)));
+document.getElementById("grid").innerHTML=list.map(b=>`
+<div class="card">
+<div class="badge">${b.cat.toUpperCase()}</div>
+<h3>${b.title}</h3>
+<p class="meta">${b.author} • ⏱️ ${b.time} • ${b.pages}</p>
+<div class="learn">${b.learn.replaceAll("\n","<br>")}</div>
+<button class="btn b1" onclick="readBook(${b.id})">📖 SOMA MUHTASARI - BURE</button>
+<button class="btn b2" onclick="downloadBook(${b.id})">⬇️ PAKUA MUHTASARI</button>
+<button class="btn b3" onclick="alert('Kitabu Kamili kinakuja hivi karibuni. Soma Muhtasari kwanza!')">📚 KITABU KAMILI - INAKUJA</button>
+</div>`).join("")||"<p style='text-align:center;padding:20px'>Hakuna kitabu. Jaribu neno lingine.</p>";
+}
+function readBook(id){let b=books.find(x=>x.id===id);document.getElementById("rTitle").innerText=b.title+" - Muhtasari";document.getElementById("readerBody").innerText=b.summary;document.getElementById("reader").style.display="flex";}
 function closeReader(){document.getElementById("reader").style.display="none";}
-function downloadBook(id,type){let b=books.find(x=>x.id===id);let content= type==='summary' ? b.summary : b.summary+"\n\nKitabu Kamili - Maktaba Yangu";let blob=new Blob([content],{type:"text/plain"});let a=document.createElement("a"); a.href=URL.createObjectURL(blob);a.download=b.title+" - "+(type==='summary'?"Muhtasari":"Kitabu")+".txt"; a.click();}
-renderCats(); filterBooks();
+function downloadBook(id){let b=books.find(x=>x.id===id);let blob=new Blob([b.summary],{type:"text/plain"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=b.title+" - Muhtasari.txt";a.click();}
+renderCats();filterBooks();
 </script>
-<footer>Maktaba Yangu © 2026 • Imetengenezwa kwa Watanzania</footer>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="sw">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Maktaba Yangu</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:system-ui,sans-serif;background:#f6f1e7;color:#222}
-header{background:#1a3a2f;color:#fff;padding:28px 16px;text-align:center}
-header h1{font-size:28px}
-header p{opacity:.85;margin-top:6px}
-.search{max-width:600px;margin:-18px auto 0;padding:0 16px;position:relative;z-index:2}
-.search input{width:100%;padding:14px 18px;border-radius:30px;border:1px solid #ddd;font-size:16px;box-shadow:0 4px 15px rgba(0,0,0,.1);outline:none}
-h2{max-width:1000px;margin:28px auto 0;padding:0 16px;font-size:18px}
-.grid{max-width:1000px;margin:14px auto;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
-.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,.08);text-align:center;padding-bottom:12px}
-.card img{width:100%;height:220px;object-fit:cover;background:#ddd}
-.card h3{font-size:14px;padding:10px 8px 2px;line-height:1.3}
-.card p{font-size:12px;color:#777;padding:0 8px}
-.card a{display:inline-block;margin-top:10px;background:#1a3a2f;color:#fff;padding:8px 16px;border-radius:20px;text-decoration:none;font-size:13px}
-footer{text-align:center;padding:20px;color:#888;font-size:13px}
-</style>
-</head>
-<body>
-<header><h1>📚 Maktaba Yangu</h1><p>Soma vitabu bure, popote ulipo - Vitabu 26</p></header>
-<div class="search"><input id="s" oninput="tafuta()" placeholder="Tafuta kitabu..."></div>
-<h2>⭐ Maarufu</h2>
-<div class="grid" id="grid">
-<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9781585424337-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=1'"><h3>Think and Grow Rich</h3><p>Napoleon Hill</p><a href="#">Soma Sasa</a></div>
-<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9781612680194-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=2'"><h3>Rich Dad Poor Dad</h3><p>Robert Kiyosaki</p><a href="#">Soma Sasa</a></div>
-<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780735211292-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=3'"><h3>Atomic Habits</h3><p>James Clear</p><a href="#">Soma Sasa</a></div>
-<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780061122415-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=4'"><h3>The Alchemist</h3><p>Paulo Coelho</p><a href="#">Soma Sasa</a></div>
-<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780743234801-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=5'"><h3>Power of Positive Thinking</h3><p>Norman Vincent Peale</p><a href="#">Soma Sasa</a></div>
-<div class="card"><img src="https://picsum.photos/300/400?random=6"><h3>Siku Njema</h3><p>Maktaba Yangu</p><a href="#">Soma Sasa</a></div>
-</div>
-<h2>🧠 How To Think, Creativity & Innovation</h2>
-<div class="grid">
-<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780374533557-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=11'"><h3>Thinking, Fast and Slow</h3><p>Daniel Kahneman</p><a href="#">Soma Sasa</a></div>
-<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780345391803-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=12'"><h3>The Hitchhiker's Guide to the Galaxy</h3><p>Douglas Adams</p><a href="#">Soma Sasa</a></div>
-<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780062316097-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=13'"><h3>Sapiens</h3><p>Yuval Noah Harari</p><a href="#">Soma Sasa</a></div>
-<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780198739838-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=14'"><h3>Superintelligence</h3><p>Nick Bostrom</p><a href="#">Soma Sasa</a></div>
-<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780765382030-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=15'"><h3>The Three-Body Problem</h3><p>Cixin Liu</p><a href="#">Soma Sasa</a></div>
-<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9781250107817-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=16'"><h3>Factfulness</h3><p>Hans Rosling</p><a href="#">Soma Sasa</a></div>
-<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780735214484-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=17'"><h3>Range</h3><p>David Epstein</p><a href="#">Soma Sasa</a></div>
-<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780743258074-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=18'"><h3>Benjamin Franklin</h3><p>Walter Isaacson</p><a href="#">Soma Sasa</a></div>
-<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780226458120-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=19'"><h3>The Structure of Scientific Revolutions</h3><p>Thomas Kuhn</p><a href="#">Soma Sasa</a></div>
-<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9781590302255-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=20'"><h3>The Art of War</h3><p>Sun Tzu</p><a href="#">Soma Sasa</a></div>
-</div>
-<h2>🚀 Business, Innovator & Kujenga - Kama Elon, Bill Gates, Jack Ma, Mark, Jeff</h2>
-<div class="grid">
-<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780471430265-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=21'"><h3>Business Adventures</h3><p>John Brooks</p><a href="#">Soma Sasa</a></div>
-<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780804139298-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=22'"><h3>Zero to One</h3><p>Peter Thiel</p><a href="#">Soma Sasa</a></div>
-<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780062060242-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=23'"><h3>The Innovator's Dilemma</h3><p>Clayton Christensen</p><a href="#">Soma Sasa</a></div>
-<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780066620992-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=24'"><h3>Good to Great</h3><p>Jim Collins</p><a href="#">Soma Sasa</a></div>
-<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9781501135910-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=25'"><h3>Shoe Dog</h3><p>Phil Knight</p><a href="#">Soma Sasa</a></div>
-<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780062273208-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=26'"><h3>The Hard Thing About Hard Things</h3><p>Ben Horowitz</p><a href="#">Soma Sasa</a></div>
-<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780679762881-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=27'"><h3>High Output Management</h3><p>Andrew Grove</p><a href="#">Soma Sasa</a></div>
-<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780812993011-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=28'"><h3>Creativity, Inc.</h3><p>Ed Catmull</p><a href="#">Soma Sasa</a></div>
-<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780066620992-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=29'"><h3>Built to Last</h3><p>Jim Collins</p><a href="#">Soma Sasa</a></div>
-<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780679772959-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=30'"><h3>Tao Te Ching</h3><p>Lao Tzu</p><a href="#">Soma Sasa</a></div>
-</div>
-<footer>Maktaba Yangu © 2026</footer>
-<script>
-function tafuta(){let v=document.getElementById('s').value.toLowerCase();document.querySelectorAll('.card').forEach(c=>{c.style.display=c.innerText.toLowerCase().includes(v)?'':'none'})}
-</script>
+<footer>Maktaba Yangu © 2026 • Imetengenezwa kwa Watanzania<br>Muhtasari ni wa kujifunza. Kitabu kamili ni haki ya mwandishi.</footer>
 </body>
 </html>
