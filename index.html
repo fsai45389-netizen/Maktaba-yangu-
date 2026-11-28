@@ -59,3 +59,71 @@ renderCats(); filterBooks();
 <footer>Maktaba Yangu © 2026 • Imetengenezwa kwa Watanzania</footer>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maktaba Yangu</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,sans-serif;background:#f6f1e7;color:#222}
+header{background:#1a3a2f;color:#fff;padding:28px 16px;text-align:center}
+header h1{font-size:28px}
+header p{opacity:.85;margin-top:6px}
+.search{max-width:600px;margin:-18px auto 0;padding:0 16px;position:relative;z-index:2}
+.search input{width:100%;padding:14px 18px;border-radius:30px;border:1px solid #ddd;font-size:16px;box-shadow:0 4px 15px rgba(0,0,0,.1);outline:none}
+h2{max-width:1000px;margin:28px auto 0;padding:0 16px;font-size:18px}
+.grid{max-width:1000px;margin:14px auto;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,.08);text-align:center;padding-bottom:12px}
+.card img{width:100%;height:220px;object-fit:cover;background:#ddd}
+.card h3{font-size:14px;padding:10px 8px 2px;line-height:1.3}
+.card p{font-size:12px;color:#777;padding:0 8px}
+.card a{display:inline-block;margin-top:10px;background:#1a3a2f;color:#fff;padding:8px 16px;border-radius:20px;text-decoration:none;font-size:13px}
+footer{text-align:center;padding:20px;color:#888;font-size:13px}
+</style>
+</head>
+<body>
+<header><h1>📚 Maktaba Yangu</h1><p>Soma vitabu bure, popote ulipo - Vitabu 26</p></header>
+<div class="search"><input id="s" oninput="tafuta()" placeholder="Tafuta kitabu..."></div>
+<h2>⭐ Maarufu</h2>
+<div class="grid" id="grid">
+<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9781585424337-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=1'"><h3>Think and Grow Rich</h3><p>Napoleon Hill</p><a href="#">Soma Sasa</a></div>
+<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9781612680194-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=2'"><h3>Rich Dad Poor Dad</h3><p>Robert Kiyosaki</p><a href="#">Soma Sasa</a></div>
+<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780735211292-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=3'"><h3>Atomic Habits</h3><p>James Clear</p><a href="#">Soma Sasa</a></div>
+<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780061122415-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=4'"><h3>The Alchemist</h3><p>Paulo Coelho</p><a href="#">Soma Sasa</a></div>
+<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780743234801-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=5'"><h3>Power of Positive Thinking</h3><p>Norman Vincent Peale</p><a href="#">Soma Sasa</a></div>
+<div class="card"><img src="https://picsum.photos/300/400?random=6"><h3>Siku Njema</h3><p>Maktaba Yangu</p><a href="#">Soma Sasa</a></div>
+</div>
+<h2>🧠 How To Think, Creativity & Innovation</h2>
+<div class="grid">
+<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780374533557-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=11'"><h3>Thinking, Fast and Slow</h3><p>Daniel Kahneman</p><a href="#">Soma Sasa</a></div>
+<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780345391803-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=12'"><h3>The Hitchhiker's Guide to the Galaxy</h3><p>Douglas Adams</p><a href="#">Soma Sasa</a></div>
+<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780062316097-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=13'"><h3>Sapiens</h3><p>Yuval Noah Harari</p><a href="#">Soma Sasa</a></div>
+<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780198739838-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=14'"><h3>Superintelligence</h3><p>Nick Bostrom</p><a href="#">Soma Sasa</a></div>
+<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780765382030-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=15'"><h3>The Three-Body Problem</h3><p>Cixin Liu</p><a href="#">Soma Sasa</a></div>
+<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9781250107817-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=16'"><h3>Factfulness</h3><p>Hans Rosling</p><a href="#">Soma Sasa</a></div>
+<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780735214484-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=17'"><h3>Range</h3><p>David Epstein</p><a href="#">Soma Sasa</a></div>
+<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780743258074-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=18'"><h3>Benjamin Franklin</h3><p>Walter Isaacson</p><a href="#">Soma Sasa</a></div>
+<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780226458120-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=19'"><h3>The Structure of Scientific Revolutions</h3><p>Thomas Kuhn</p><a href="#">Soma Sasa</a></div>
+<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9781590302255-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=20'"><h3>The Art of War</h3><p>Sun Tzu</p><a href="#">Soma Sasa</a></div>
+</div>
+<h2>🚀 Business, Innovator & Kujenga - Kama Elon, Bill Gates, Jack Ma, Mark, Jeff</h2>
+<div class="grid">
+<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780471430265-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=21'"><h3>Business Adventures</h3><p>John Brooks</p><a href="#">Soma Sasa</a></div>
+<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780804139298-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=22'"><h3>Zero to One</h3><p>Peter Thiel</p><a href="#">Soma Sasa</a></div>
+<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780062060242-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=23'"><h3>The Innovator's Dilemma</h3><p>Clayton Christensen</p><a href="#">Soma Sasa</a></div>
+<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780066620992-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=24'"><h3>Good to Great</h3><p>Jim Collins</p><a href="#">Soma Sasa</a></div>
+<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9781501135910-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=25'"><h3>Shoe Dog</h3><p>Phil Knight</p><a href="#">Soma Sasa</a></div>
+<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780062273208-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=26'"><h3>The Hard Thing About Hard Things</h3><p>Ben Horowitz</p><a href="#">Soma Sasa</a></div>
+<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780679762881-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=27'"><h3>High Output Management</h3><p>Andrew Grove</p><a href="#">Soma Sasa</a></div>
+<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780812993011-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=28'"><h3>Creativity, Inc.</h3><p>Ed Catmull</p><a href="#">Soma Sasa</a></div>
+<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780066620992-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=29'"><h3>Built to Last</h3><p>Jim Collins</p><a href="#">Soma Sasa</a></div>
+<div class="card"><img src="https://covers.openlibrary.org/b/isbn/9780679772959-M.jpg" onerror="this.src='https://picsum.photos/300/400?random=30'"><h3>Tao Te Ching</h3><p>Lao Tzu</p><a href="#">Soma Sasa</a></div>
+</div>
+<footer>Maktaba Yangu © 2026</footer>
+<script>
+function tafuta(){let v=document.getElementById('s').value.toLowerCase();document.querySelectorAll('.card').forEach(c=>{c.style.display=c.innerText.toLowerCase().includes(v)?'':'none'})}
+</script>
+</body>
+</html>
