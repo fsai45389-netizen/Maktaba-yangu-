@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maktaba Yangu - Vitabu vya Biashara Tanzania</title>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#0f766e">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui}
+body{background:#f8fafc;color:#111}
+header{background:#0f766e;color:#fff;padding:22px 16px;text-align:center}
+header h1{font-size:28px}
+header p{opacity:.9;margin-top:6px}
+.search{padding:14px;background:#fff;position:sticky;top:0;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.search input{width:100%;padding:13px;border:2px solid #0f766e;border-radius:12px;font-size:16px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:12px 14px}
+.cats button{white-space:nowrap;padding:8px 14px;border-radius:20px;border:1px solid #0f766e;background:#fff;cursor:pointer}
+.cats button.active{background:#0f766e;color:#fff}
+.grid{padding:10px 14px 30px;display:grid;gap:14px}
+.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.card h3{font-size:18px}
+.badge{display:inline-block;background:#fef3c7;color:#92400e;padding:4px 8px;border-radius:8px;font-size:12px;margin:8px 0}
+.card p{font-size:14px;color:#475569;line-height:1.5}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.btn{padding:11px;border-radius:10px;border:none;font-weight:700;cursor:pointer;font-size:13px}
+.b1{background:#0f766e;color:#fff}.b2{background:#e0f2fe}.b3{background:#111;color:#fff}.b4{background:#fde68a}
+#reader{position:fixed;inset:0;background:#fff;display:none;z-index:99;flex-direction:column}
+#readerTop{background:#0f766e;color:#fff;padding:14px;display:flex;justify-content:space-between}
+#readerBody{padding:18px;overflow:auto;line-height:1.7;white-space:pre-wrap}
+footer{text-align:center;padding:20px;color:#64748b;font-size:13px}
+</style>
+</head>
+<body>
+<header><h1>📚 Maktaba Yangu</h1><p>Muhtasari wa Kiswahili + Vitabu Kamili. Soma Online au Pakua.</p></header>
+<div class="search"><input id="search" placeholder="Tafuta kitabu... mfano: Think and Grow Rich" oninput="filterBooks()"></div>
+<div class="cats" id="cats"></div>
+<div class="grid" id="grid"></div>
+<div id="reader"><div id="readerTop"><b id="rTitle"></b><button onclick="closeReader()" style="background:#fff;border:none;padding:6px 12px;border-radius:8px">Funga ✕</button></div><div id="readerBody"></div></div>
+<script>
+const books=[
+{id:1,cat:"How to Think",title:"Think and Grow Rich",author:"Napoleon Hill",desc:"Jinsi mawazo yanavyogeuka kuwa utajiri. Somo la nidhamu na malengo.",summary:"MUHTASARI - THINK AND GROW RICH\n\nSOMO 1: Desire - Tambua unachotaka kwa namba.\nSio 'nataka pesa'. Ni 'nataka Tsh 5M kwa miezi 6 kwa kuuza nini?'\n\nSOMO 2: Faith - Jiamini kabla hujapata matokeo.\n\nSOMO 3: Action - Andika mpango na ufanye kila siku.\n\nMFANO WA TANZANIA: Mama Ntilie anayetaka duka. Kwanza anaandika lengo, halafu anaweka Tsh 2000 kila siku.\n\nHATUA YA LEO: Andika lengo lako 1 kwa namba na tarehe."},
+{id:2,cat:"Biashara",title:"Zero to One",author:"Peter Thiel",desc:"Usikopi biashara za wengine. Tengeneza kitu kipya.",summary:"MUHTASARI - ZERO TO ONE\n\nSOMO 1: Usikopi. Kama kuna maduka 10 ya nguo, usifungue la 11. Tafuta kitu kipya.\n\nSOMO 2: Monopoly ndogo. Anza na soko dogo sana unaloweza kulishinda. Mfano: wanafunzi 100 wa chuo kimoja.\n\nSOMO 3: Siri. Kila biashara kubwa inaanza na siri ambayo watu wengi hawaamini.\n\nMFANO WA TANZANIA: Badala ya kuuza viazi kama wote, uza viazi vilivyomenywa na kupakiwa tayari kwa wanafunzi.\n\nHATUA YA LEO: Andika siri 1 uliyonayo kuhusu wateja wako."},
+{id:3,cat:"Ujasiriamali",title:"The Lean Startup",author:"Eric Ries",desc:"Anza biashara bila mtaji mkubwa. Jaribu kwanza wiki 1.",summary:"MUHTASARI - LEAN STARTUP\n\nSOMO 1: Jenga - Pima - Jifunze. Usitengeneze bidhaa kamili. Tengeneza sampuli ndogo.\n\nSOMO 2: Uza kabla hujatengeneza. Kama watu 10 hawalipi, usitengeneze.\n\nSOMO 3: Pivot. Kama haifanyi kazi, badilisha wateja au bidhaa haraka.\n\nMFANO WA TANZANIA: Kabla hujafungua duka, post picha WhatsApp status. Kama watu 20 wanauliza bei, fungua.\n\nHATUA YA LEO: Post bidhaa yako 1 leo status."},
+{id:4,cat:"Uchumi",title:"Psychology of Money",author:"Morgan Housel",desc:"Utajiri ni tabia, sio akili. Jinsi ya kuweka akiba na kuvumilia.",summary:"MUHTASARI - PSYCHOLOGY OF MONEY\n\nSOMO 1: Utajiri ni kile usichokitumia. Pesa unayoonyesha sio utajiri.\n\nSOMO 2: Muda ni silaha kubwa. Tsh 10,000 kila wiki kwa miaka 10 inashinda bahati.\n\nSOMO 3: Usilinganishe. Kila mtu ana mchezo wake.\n\nMFANO WA TANZANIA: Bodaboda anayeweka 5000 kila siku anaweza kuwa na mtaji wa duka baada ya mwaka 1.\n\nHATUA YA LEO: Weka akiba 2000 leo."},
+{id:5,cat:"Creativity",title:"Atomic Habits",author:"James Clear",desc:"Badilisha maisha kwa hatua ndogo 1% kila siku.",summary:"MUHTASARI - ATOMIC HABITS\n\nSOMO 1: Mfumo > Malengo. Usiseme 'nitajiri'. Sema 'nitaweka 2000 kila siku saa 12'.\n\nSOMO 2: Fanya iwe rahisi. Weka kitabu mezani, sio kabatini.\n\nSOMO 3: Usikose mara 2 mfululizo.\n\nMFANO WA TANZANIA: Soma kurasa 5 za muhtasari kila asubuhi kabla ya simu.\n\nHATUA YA LEO: Soma kurasa 2 sasa."},
+{id:6,cat:"Innovation",title:"Business Adventures",author:"John Brooks",desc:"Hadithi 12 za kweli za kampuni kubwa zilivyokaribia kufa na kurudi.",summary:"MUHTASARI - BUSINESS ADVENTURES\n\nSOMO 1: Kila biashara kubwa ina siku mbaya. Xerox ilikaribia kufa mara 3.\n\nSOMO 2: Wateja ndio kila kitu. Ford Edsel ilifeli kwa sababu hawakuwasikiliza wateja.\n\nSOMO 3: Uvumilivu unalipa. Kampuni zinazodumu ni zinazovumilia.\n\nMFANO WA TANZANIA: Kama wateja 5 wamekataa bidhaa yako, sio mwisho. Uliza kwanini na rekebisha.\n\nHATUA YA LEO: Uliza mteja 1 'nini nikiboreshe?'"}
+];
+const allCats=["Yote","Biashara","Ujasiriamali","Uchumi","Creativity","Innovation","How to Think"];
+let active="Yote";
+function renderCats(){document.getElementById("cats").innerHTML=allCats.map(c=>`<button class="${c===active?'active':''}" onclick="setCat('${c}')">${c}</button>`).join("");}
+function setCat(c){active=c;renderCats();filterBooks();}
+function filterBooks(){let q=document.getElementById("search").value.toLowerCase();let list=books.filter(b=>(active==="Yote"||b.cat===active)&&(b.title.toLowerCase().includes(q)||b.cat.toLowerCase().includes(q)));document.getElementById("grid").innerHTML=list.map(b=>`<div class="card"><h3>${b.title}</h3><div class="badge">${b.cat} • ${b.author}</div><p>${b.desc}</p><div class="btns"><button class="btn b1" onclick="readBook(${b.id},'summary')">📖 Soma Muhtasari Online</button><button class="btn b2" onclick="downloadBook(${b.id},'summary')">⬇️ Pakua Muhtasari</button><button class="btn b3" onclick="readBook(${b.id},'full')">📚 Soma Kitabu Online</button><button class="btn b4" onclick="downloadBook(${b.id},'full')">⬇️ Pakua Kitabu</button></div></div>`).join("") || "<p style='text-align:center;padding:20px'>Hakuna kitabu kilichopatikana. Jaribu neno lingine.</p>";}
+function readBook(id,type){let b=books.find(x=>x.id===id);document.getElementById("rTitle").innerText= type==='summary' ? b.title+" - Muhtasari" : b.title+" - Kitabu Kamili";document.getElementById("readerBody").innerText= type==='summary' ? b.summary : b.summary+"\n\n---\nHiki ni toleo la sampuli. Kitabu kamili kitakuwa hapa na kurasa zote. Kwa sasa soma muhtasari huu na utumie hatua ya leo.";document.getElementById("reader").style.display="flex";}
+function closeReader(){document.getElementById("reader").style.display="none";}
+function downloadBook(id,type){let b=books.find(x=>x.id===id);let content= type==='summary' ? b.summary : b.summary+"\n\nKitabu Kamili - Maktaba Yangu";let blob=new Blob([content],{type:"text/plain"});let a=document.createElement("a"); a.href=URL.createObjectURL(blob);a.download=b.title+" - "+(type==='summary'?"Muhtasari":"Kitabu")+".txt"; a.click();}
+renderCats(); filterBooks();
+</script>
+<footer>Maktaba Yangu © 2026 • Imetengenezwa kwa Watanzania</footer>
+</body>
+</html>
