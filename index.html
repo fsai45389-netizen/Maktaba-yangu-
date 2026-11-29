@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Test</title></head>
+<body style="font-family:system-ui;padding:20px;text-align:center">
+<h1>📚 Maktaba Yangu Inafanya Kazi!</h1>
+<p>Ukiona hii, GitHub iko sawa.</p>
+<input id="s" placeholder="Andika zero" oninput="tafuta()" style="padding:14px;width:90%;font-size:16px">
+<div id="r" style="margin-top:20px;font-size:18px"></div>
+<button onclick="alert('Pakua inafanya kazi!')" style="padding:14px;background:#0f766e;color:#fff;border:none;border-radius:10px;margin-top:10px">⬇️ PAKUA JARIBIO</button>
+<script>
+function tafuta(){
+var v=document.getElementById("s").value.toLowerCase();
+if(v.indexOf("zero")!==-1){document.getElementById("r").innerHTML="✅ Imepata: Zero to One";}
+else if(v===""){document.getElementById("r").innerHTML="";}
+else{document.getElementById("r").innerHTML="Hakuna kitabu";}
+}
+</script>
+</body>
+</html>
