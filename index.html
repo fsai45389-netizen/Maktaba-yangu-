@@ -3,96 +3,135 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Maktaba Yangu - Vitabu vya Watanzania</title>
+<title>Maktaba Yangu - Pakua + AI Summary</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui}
-body{background:#f8fafc;color:#111;padding-bottom:40px}
-header{background:#0f766e;color:#fff;padding:24px 16px;text-align:center;border-radius:0 0 20px 20px}
-header h1{font-size:30px}
-header p{opacity:.9;margin-top:8px;font-size:14px;line-height:1.5}
-.hero{background:#fff;margin:14px;padding:16px;border-radius:16px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
-.hero b{color:#0f766e}
-.hero div{margin-top:10px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;text-align:center;font-size:12px}
-.hero div span{background:#f0fdfa;padding:8px;border-radius:10px}
+body{background:#f1f5f9;color:#111;padding-bottom:50px}
+header{background:#0f766e;color:#fff;padding:22px 16px;text-align:center;border-radius:0 0 20px 20px}
+header h1{font-size:28px}
+header p{opacity:.9;font-size:14px;margin-top:6px;line-height:1.5}
+.tabs{display:flex;gap:8px;padding:14px}
+.tabs button{flex:1;padding:15px;border:none;border-radius:14px;font-weight:800;font-size:15px;cursor:pointer;background:#fff;border:2px solid #e2e8f0}
+.tabs button.active{background:#0f766e;color:#fff;border-color:#0f766e}
+.tabs button.active2{background:#111;color:#fff;border-color:#111}
+.info{background:#fff;margin:0 14px 12px;padding:14px;border-radius:14px;font-size:13px;line-height:1.6}
+.info b{color:#0f766e}
 .search{padding:0 14px;position:sticky;top:8px;z-index:10}
-.search input{width:100%;padding:14px;border:2px solid #0f766e;border-radius:14px;font-size:16px;background:#fff}
+.search input{width:100%;padding:15px;border:2px solid #0f766e;border-radius:14px;font-size:16px;background:#fff}
+.binary{background:#fffbe6;margin:12px 14px;padding:12px;border-radius:12px;font-size:12px;line-height:1.6;display:none}
+.binary b{color:#92400e}
 .cats{display:flex;gap:8px;overflow-x:auto;padding:12px 14px}
-.cats button{white-space:nowrap;padding:9px 15px;border-radius:20px;border:1px solid #0f766e;background:#fff;cursor:pointer;font-weight:600}
+.cats button{white-space:nowrap;padding:9px 15px;border-radius:20px;border:1px solid #0f766e;background:#fff;cursor:pointer;font-weight:700}
 .cats button.active{background:#0f766e;color:#fff}
 .grid{padding:4px 14px;display:grid;gap:14px}
 .card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 12px rgba(0,0,0,.06)}
-.card h3{font-size:19px;line-height:1.3}
+.card h3{font-size:19px}
 .meta{color:#64748b;font-size:12px;margin:6px 0}
-.badge{display:inline-block;background:#fef3c7;color:#92400e;padding:4px 9px;border-radius:8px;font-size:11px;font-weight:700;margin-bottom:8px}
-.learn{background:#f0fdfa;padding:12px;border-radius:12px;font-size:14px;line-height:1.6}
-.learn b{color:#0f766e}
+.badge{display:inline-block;background:#fef3c7;color:#92400e;padding:4px 9px;border-radius:8px;font-size:11px;font-weight:800}
+.badge2{display:inline-block;background:#e0f2fe;color:#0c4a6e;padding:4px 9px;border-radius:8px;font-size:11px;font-weight:800}
+.learn{background:#f0fdfa;padding:12px;border-radius:12px;font-size:14px;line-height:1.6;margin:10px 0}
 .btn{width:100%;padding:14px;border-radius:12px;border:none;font-weight:800;margin-top:8px;font-size:15px;cursor:pointer}
 .b1{background:#0f766e;color:#fff}
 .b2{background:#111;color:#fff}
 .b3{background:#e0f2fe;color:#111}
+.b4{background:#fde68a;color:#111}
 #reader{position:fixed;inset:0;background:#fff;display:none;z-index:99;flex-direction:column}
-#readerTop{background:#0f766e;color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center}
-#readerBody{padding:20px;overflow:auto;line-height:1.8;white-space:pre-wrap;font-size:15px}
+#readerTop{background:#0f766e;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+#readerTop button{border:none;padding:8px 12px;border-radius:8px;font-weight:700;cursor:pointer}
+#readerBody{padding:20px;overflow:auto;line-height:1.85;white-space:pre-wrap;font-size:16px;flex:1}
+#readerBar{background:#f8fafc;padding:10px;display:flex;gap:8px;border-top:1px solid #e2e8f0}
+#readerBar button{flex:1;padding:12px;border:none;border-radius:10px;font-weight:800;cursor:pointer}
 footer{text-align:center;padding:20px;color:#64748b;font-size:12px;line-height:1.6}
 </style>
 </head>
 <body>
-<header><h1>📚 Maktaba Yangu</h1><p>Si dampo la PDF. Ni Mwalimu wako wa Biashara.<br>Soma Muhtasari Kiswahili dakika 5, halafu chukua Kitabu.</p></header>
-<div class="hero">
-<b>🎯 UNA TATIZO GANI LEO?</b>
-<div><span>💰 Nataka Mtaji</span><span>💡 Nataka Wazo</span><span>🧠 Nataka Nidhamu</span></div>
-<p style="font-size:13px;color:#475569;margin-top:10px">Chagua kitabu hapa chini. Kila kitabu kina: <b>Muhtasari + Mfano wa Tanzania + Hatua 1 ya Leo.</b></p>
+<header><h1>📚 Maktaba Yangu</h1><p>Sehemu 2: Pakua Vitabu + AI Summary<br>Tafuta kwa Binary Search - Haraka Sana</p></header>
+
+<div class="tabs">
+<button id="tab1Btn" class="active" onclick="switchTab('download')">⬇️ 1. PAKUA VITABU<br><span style="font-weight:400;font-size:12px">Download Books Online</span></button>
+<button id="tab2Btn" onclick="switchTab('ai')">🤖 2. AI STUDYING<br><span style="font-weight:400;font-size:12px">Soma Summary Online</span></button>
 </div>
-<div class="search"><input id="search" placeholder="Tafuta... mfano: pesa, nidhamu, wazo" oninput="filterBooks()"></div>
+
+<div class="info" id="infoDownload"><b>⬇️ UPANDE WA 1: PAKUA VITABU</b><br>Andika jina la kitabu hapa chini. Binary Search inakitafuta kwa sekunde 1, halafu bonyeza <b>PAKUA</b>.</div>
+<div class="info" id="infoAI" style="display:none"><b>🤖 UPANDE WA 2: AI STUDYING SUMMARY</b><br>Andika jina la kitabu. Binary Search inakitafuta, halafu bonyeza <b>SOMA SUMMARY</b> usome online hapa hapa, bila kupakua.</div>
+
+<div class="search"><input id="search" placeholder="🔍 Andika jina la kitabu... mfano: Zero to One" oninput="doBinarySearch()"></div>
+<div class="binary" id="binaryBox"></div>
 <div class="cats" id="cats"></div>
 <div class="grid" id="grid"></div>
-<div id="reader"><div id="readerTop"><b id="rTitle"></b><button onclick="closeReader()" style="background:#fff;border:none;padding:7px 14px;border-radius:8px;font-weight:700">Funga ✕</button></div><div id="readerBody"></div></div>
+
+<div id="reader">
+<div id="readerTop"><b id="rTitle" style="font-size:14px"></b><div style="display:flex;gap:6px"><button onclick="changeFont(1)">A+</button><button onclick="changeFont(-1)">A-</button><button onclick="closeReader()" style="background:#fff">Funga ✕</button></div></div>
+<div id="readerBody"></div>
+<div id="readerBar"><button id="readerDownloadBtn" onclick="downloadCurrent()" style="background:#111;color:#fff">⬇️ PAKUA KITABU HIKI</button><button onclick="closeReader()" style="background:#e2e8f0">⬅️ RUDI MAKTABA</button></div>
+</div>
+
 <script>
+let fontSize=16; let currentId=null; let mode='download';
+function changeFont(d){fontSize=Math.max(13,Math.min(24,fontSize+d));document.getElementById("readerBody").style.fontSize=fontSize+"px";}
+function switchTab(m){
+mode=m;
+document.getElementById("tab1Btn").className=m==='download'?'active':'';
+document.getElementById("tab2Btn").className=m==='ai'?'active2':'';
+document.getElementById("infoDownload").style.display=m==='download'?'block':'none';
+document.getElementById("infoAI").style.display=m==='ai'?'block':'none';
+document.getElementById("search").placeholder=m==='download'?"🔍 Tafuta kitabu cha kupakua... mfano: Zero to One":"🔍 Tafuta kitabu cha kusoma summary... mfano: Atomic Habits";
+doBinarySearch();
+}
+
 const books=[
-{id:1,cat:"Biashara",title:"Zero to One",author:"Peter Thiel",time:"Dakika 5",pages:"Muhtasari kurasa 3",learn:"UTAJIFUNZA:\n• Kwanini usikopi biashara za wengine\n• Jinsi ya kuanza na soko dogo sana\n• Mfano: Viazi vilivyomenywa kwa wanafunzi",summary:"ZERO TO ONE - MUHTASARI KAMILI\n\n1. USIKOPI\nKama kuna maduka 10 ya nguo Kariakoo, usifungue la 11. Tafuta kitu kipya kidogo.\n\n2. ANZA NDOGO, SHINDA KABISA\nUsianze na Tanzania nzima. Anza na wanafunzi 100 wa chuo kimoja. Ukiwashinda hao, panuka.\n\n3. MFANO WA TANZANIA\nBadala ya kuuza viazi kama wote, uza viazi vilivyomenywa na kupakiwa tayari kwa wanafunzi wenye haraka.\n\n✅ HATUA YA LEO:\nAndika siri 1 uliyonayo kuhusu wateja wako ambayo wengine hawaijui."},
-{id:2,cat:"Ujasiriamali",title:"The Lean Startup",author:"Eric Ries",time:"Dakika 5",pages:"Muhtasari kurasa 3",learn:"UTAJIFUNZA:\n• Jinsi ya kuanza biashara bila mtaji mkubwa\n• Uza kabla hujatengeneza\n• Mfano: Uza WhatsApp Status kwanza",summary:"LEAN STARTUP - MUHTASARI KAMILI\n\n1. JENGA NDOGO - PIMA - JIFUNZE\nUsitengeneze bidhaa kamili. Tengeneza sampuli 1.\n\n2. UZA KABLA HUJATENGENEZA\nKama watu 10 hawalipi, usitengeneze. Post picha WhatsApp Status. Kama watu 20 wanauliza bei, ndio fungua.\n\n✅ HATUA YA LEO:\nPost bidhaa yako 1 leo Status na bei yake."},
-{id:3,cat:"Uchumi",title:"Psychology of Money",author:"Morgan Housel",time:"Dakika 4",pages:"Muhtasari kurasa 2",learn:"UTAJIFUNZA:\n• Utajiri ni tabia, sio akili\n• Jinsi ya kuweka akiba Tsh 2000 kila siku\n• Kwanini usijilinganishe na wengine",summary:"PSYCHOLOGY OF MONEY - MUHTASARI KAMILI\n\n1. UTAJIRI NI KILE USICHOKITUMIA\nPesa unayoonyesha sio utajiri. Utajiri ni akiba.\n\n2. MUDA NI SILAHA\nTsh 10,000 kila wiki kwa miaka 10 inashinda bahati.\n\n3. MFANO WA TANZANIA\nBodaboda anaweka 5000 kila siku, baada ya mwaka 1 ana mtaji wa duka.\n\n✅ HATUA YA LEO:\nWeka akiba 2000 leo, sasa hivi."},
-{id:4,cat:"How to Think",title:"Think and Grow Rich",author:"Napoleon Hill",time:"Dakika 5",pages:"Muhtasari kurasa 3",learn:"UTAJIFUNZA:\n• Kuweka lengo kwa namba na tarehe\n• Nidhamu ya kila siku\n• Mfano: Mama Ntilie wa duka",summary:"THINK AND GROW RICH - MUHTASARI KAMILI\n\n1. DESIRE - TAMBUA KWA NAMBA\nSio 'nataka pesa'. Ni 'nataka Tsh 5M kwa miezi 6 kwa kuuza nini?'\n\n2. FAITH - JIAMINI\nJiamini kabla hujapata matokeo.\n\n3. ACTION - FANYA KILA SIKU\nAndika mpango na ufanye hatua 1 kila siku.\n\n✅ HATUA YA LEO:\nAndika lengo lako 1 kwa namba na tarehe."},
-{id:5,cat:"Creativity",title:"Atomic Habits",author:"James Clear",time:"Dakika 4",pages:"Muhtasari kurasa 2",learn:"UTAJIFUNZA:\n• Kubadilisha maisha kwa 1% kila siku\n• Kufanya tabia njema iwe rahisi\n• Mfano: Soma kurasa 5 asubuhi",summary:"ATOMIC HABITS - MUHTASARI KAMILI\n\n1. MFUMO > MALENGO\nUsiseme 'nitajiri'. Sema 'nitaweka 2000 kila siku saa 12'.\n\n2. FANYA IWE RAHISI\nWeka kitabu mezani, sio kabatini.\n\n3. USIKOSE MARA 2\nUkikosa leo, kesho lazima ufanye.\n\n✅ HATUA YA LEO:\nSoma kurasa 2 za muhtasari huu sasa."},
-{id:6,cat:"Innovation",title:"Where Good Ideas Come From",author:"Steven Johnson",time:"Dakika 5",pages:"Muhtasari kurasa 3",learn:"UTAJIFUNZA:\n• Mawazo makubwa yanatoka wapi\n• Jinsi ya kuchanganya mawazo mawili\n• Mfano: M-Pesa + bodaboda",summary:"WHERE GOOD IDEAS COME FROM - MUHTASARI KAMILI\n\n1. MAWAZO HAYAJI GAFLA\nYanakuja baada ya kuona matatizo mengi.\n\n2. CHANGANYA MAWAZO MAWILI\nM-Pesa + Bodaboda = Huduma ya kutuma pesa haraka.\n\n3. MFANO WA TANZANIA\nTatizo + kitu kilichopo = biashara mpya.\n\n✅ HATUA YA LEO:\nAndika matatizo 3 unayoyaona mtaani kwako."},
-{id:7,cat:"Constructive",title:"Rework",author:"Jason Fried",time:"Dakika 4",pages:"Muhtasari kurasa 2",learn:"UTAJIFUNZA:\n• Kuanza biashara bila ofisi kubwa\n• Kwanini mpango mrefu ni kupoteza muda\n• Kuanza na kile ulichonacho",summary:"REWORK - MUHTASARI KAMILI\n\n1. ANZA NA ULICHONACHO\nHuhitaji ofisi, huhitaji mkopo. Anza na simu yako.\n\n2. PANGO MFUPI\nUsipange miaka 5. Panga wiki 1.\n\n✅ HATUA YA LEO:\nTumia kile ulichonacho leo kuanza."},
-{id:8,cat:"Biashara",title:"Business Adventures",author:"John Brooks",time:"Dakika 6",pages:"Muhtasari kurasa 3",learn:"UTAJIFUNZA:\n• Hadithi 12 za kampuni zilizokaribia kufa\n• Kwanini kusikiliza wateja ni kila kitu\n• Uvumilivu unalipa",summary:"BUSINESS ADVENTURES - MUHTASARI KAMILI\n\n1. KILA BIASHARA KUBWA INA SIKU MBAYA\nXerox ilikaribia kufa mara 3.\n\n2. WATEJA NDIO KILA KITU\nFord Edsel ilifeli kwa sababu hawakuwasikiliza wateja.\n\n✅ HATUA YA LEO:\nUliza mteja 1: 'Nini nikiboreshe?'"},
-{id:9,cat:"Uchumi",title:"Rich Dad Poor Dad",author:"Robert Kiyosaki",time:"Dakika 5",pages:"Muhtasari kurasa 3",learn:"UTAJIFUNZA:\n• Tofauti ya Mali na Madeni\n• Kwanini ajira peke yake haitoshi\n• Mfano: Boda ni mali au deni?",summary:"RICH DAD POOR DAD - MUHTASARI KAMILI\n\n1. MALI vs MADENI\nMali inakuingizia pesa. Deni inakutoa pesa. Gari la kuonyesha ni deni. Duka dogo ni mali.\n\n2. JIFUNZE KUHESABU PESA\nShule inafundisha kupata ajira, haifundishi kutunza pesa.\n\n3. MFANO WA TANZANIA\nUkinunua bodaboda na kuikodisha, ni mali. Ukinunua simu kubwa kwa mkopo, ni deni.\n\n✅ HATUA YA LEO:\nAndika vitu vyako 5 - ni mali au madeni?"},
-{id:10,cat:"Uchumi",title:"The Millionaire Next Door",author:"Thomas Stanley",time:"Dakika 5",pages:"Muhtasari kurasa 3",learn:"UTAJIFUNZA:\n• Matajiri wa kweli hawaonekani\n• Kuishi chini ya kipato chako\n• Mfano: Mfanyabiashara wa Kariakoo",summary:"THE MILLIONAIRE NEXT DOOR - MUHTASARI KAMILI\n\n1. MATAJIRI HAWAONEKANI\nWengi huvaa kawaida, hawaonyeshi. Wanaweka akiba, hawatumi kupita kipato.\n\n2. ISHI CHINI YA KIPATO\nKama unapata 500k, ishi kama unapata 300k. Tofauti 200k ni mtaji.\n\n✅ HATUA YA LEO:\nPunguza matumizi 1 ya kifahari wiki hii."},
-{id:11,cat:"Biashara",title:"Start With Why",author:"Simon Sinek",time:"Dakika 5",pages:"Muhtasari kurasa 3",learn:"UTAJIFUNZA:\n• Wateja wananunua kwanini, sio nini\n• Jinsi ya kujenga brand inayopendwa\n• Mfano: Duka linalosaidia wanafunzi",summary:"START WITH WHY - MUHTASARI KAMILI\n\n1. ANZA NA KWANINI\nWatu hawanunui unachouza, wananunua kwanini unauza. Apple inauza 'fikiria tofauti', sio kompyuta.\n\n2. MFANO WA TANZANIA\nDuka linalosema 'tunasaidia mama lishe kupata mtaji' linapendwa kuliko linalosema 'tunauza mchele'.\n\n✅ HATUA YA LEO:\nAndika kwanini biashara yako ipo, kwa sentensi 1."},
-{id:12,cat:"Biashara",title:"Good to Great",author:"Jim Collins",time:"Dakika 6",pages:"Muhtasari kurasa 3",learn:"UTAJIFUNZA:\n• Kwanini makampuni mazuri hayawi makubwa\n• Nidhamu kuliko bahati\n• Kuanza na watu sahihi",summary:"GOOD TO GREAT - MUHTASARI KAMILI\n\n1. WATU KWANZA, HALAFU MWELEKEO\nChagua watu sahihi kwanza, halafu waamue wapi mnaenda.\n\n2. NIDHAMU\nMakampuni makubwa sio ya bahati, ni ya nidhamu ya kila siku.\n\n✅ HATUA YA LEO:\nTathmini: Timu yako / rafiki zako wanakuvuta juu au chini?"},
-{id:13,cat:"How to Think",title:"The Art of War",author:"Sun Tzu",time:"Dakika 5",pages:"Muhtasari kurasa 3",learn:"UTAJIFUNZA:\n• Kujua wapinzani wako\n• Kushinda bila kupigana\n• Mfano: Ushindani wa maduka",summary:"THE ART OF WAR - MUHTASARI KAMILI\n\n1. MJUE ADUI WAKO\nTembelea maduka ya jirani. Jua bei zao, ubora wao, wateja wao.\n\n2. SHINDA BILA KUPIGANA\nUsiingie vita ya bei. Tafuta sehemu wengine hawapo.\n\n✅ HATUA YA LEO:\nTembelea mpinzani 1 leo, angalia anachofanya."},
-{id:14,cat:"How to Think",title:"Thinking, Fast and Slow",author:"Daniel Kahneman",time:"Dakika 6",pages:"Muhtasari kurasa 3",learn:"UTAJIFUNZA:\n• Ubongo una mifumo 2 ya kufikiria\n• Kwanini tunafanya maamuzi ya haraka mabaya\n• Mfano: Kununua kwa hisia",summary:"THINKING FAST AND SLOW - MUHTASARI KAMILI\n\n1. MFUMO 1: HARAKA, HISIA\nUnanunua kwa sababu umeiona. Unahisi unahitaji.\n\n2. MFUMO 2: POLEPOLE, AKILI\nUliza: 'Ninahitaji kweli? Nitaipata wapi bei nafuu?'\n\n✅ HATUA YA LEO:\nKabla hujanunua kitu kikubwa, subiri masaa 24."},
-{id:15,cat:"Constructive",title:"Deep Work",author:"Cal Newport",time:"Dakika 5",pages:"Muhtasari kurasa 3",learn:"UTAJIFUNZA:\n• Kufanya kazi bila simu masaa 2\n• Kwanini umakini ni pesa\n• Mfano: Kujenga biashara asubuhi",summary:"DEEP WORK - MUHTASARI KAMILI\n\n1. UMAKINI NI PESA\nWatu wengi wanapoteza siku kwenye WhatsApp na TikTok. Wewe fanya kazi masaa 2 bila simu, utashinda.\n\n2. PANGA MUDA WA KINA\nSaa 6-8 asubuhi ni bora kuliko usiku.\n\n✅ HATUA YA LEO:\nZima data masaa 1, fanya kazi 1 muhimu."},
-{id:16,cat:"Innovation",title:"The Innovator's Dilemma",author:"Clayton Christensen",time:"Dakika 6",pages:"Muhtasari kurasa 3",learn:"UTAJIFUNZA:\n• Kwanini makampuni makubwa yanafa\n• Kuanza na wateja wadogo waliosahaulika\n• Mfano: M-Pesa ilianza na maskini",summary:"THE INNOVATOR'S DILEMMA - MUHTASARI KAMILI\n\n1. MAKAMPUNI MAKUBWA HAYAONI WADOGO\nWanawadharau wateja wadogo. Hapo ndipo wewe unaingia.\n\n2. ANZA CHINI\nM-Pesa ilianza na watu wasio na benki. Sasa ni kubwa.\n\n✅ HATUA YA LEO:\nTafuta wateja ambao makampuni makubwa huwadharau."},
-{id:17,cat:"Creativity",title:"Steal Like an Artist",author:"Austin Kleon",time:"Dakika 4",pages:"Muhtasari kurasa 2",learn:"UTAJIFUNZA:\n• Kujifunza kwa kuiga halafu kubadilisha\n• Kwanini wazo jipya ni mchanganyiko\n• Mfano: Mchanganyiko wa biashara 2",summary:"STEAL LIKE AN ARTIST - MUHTASARI KAMILI\n\n1. HAKUNA WAZO JIPYA KABISA\nKila kitu ni mchanganyiko wa vitu viwili vilivyopo.\n\n2. IGA, HALAFU BADILISHA\nChukua wazo la mtu, weka ladha yako ya Kitanzania.\n\n✅ HATUA YA LEO:\nChukua biashara 2 unazopenda, zichanganye ziwe 1 mpya."},
-{id:18,cat:"Creativity",title:"The Creative Act",author:"Rick Rubin",time:"Dakika 5",pages:"Muhtasari kurasa 3",learn:"UTAJIFUNZA:\n• Ubunifu ni kuangalia, sio kutengeneza\n• Kuandika mawazo kila siku\n• Kutoogopa kukosea",summary:"THE CREATIVE ACT - MUHTASARI KAMILI\n\n1. UBUNIFU NI KUANGALIA\nTembea mtaani, angalia matatizo. Mawazo yako hapo.\n\n2. ANDIKA KILA SIKU\nDaftari dogo la mawazo ni silaha kubwa.\n\n✅ HATUA YA LEO:\nAndika mawazo 3 leo kwenye daftari / simu."},
-{id:19,cat:"Ujasiriamali",title:"How to Win Friends",author:"Dale Carnegie",time:"Dakika 5",pages:"Muhtasari kurasa 3",learn:"UTAJIFUNZA:\n• Jinsi ya kuwafanya wateja wakupende\n• Kusikiliza kuliko kuongea\n• Kuwaita watu kwa majina",summary:"HOW TO WIN FRIENDS - MUHTASARI KAMILI\n\n1. SIKILIZA ZAIDI\nWateja wanataka kusikilizwa, sio kuhubiriwa.\n\n2. MKUMBUKE MTEJA\nMwite kwa jina. Muulize familia yake. Atarudi.\n\n✅ HATUA YA LEO:\nMwite mteja 1 kwa jina lake leo."},
-{id:20,cat:"Constructive",title:"The Power of Habit",author:"Charles Duhigg",time:"Dakika 5",pages:"Muhtasari kurasa 3",learn:"UTAJIFUNZA:\n• Tabia inavyofanya kazi: Ishara - Kitendo - Zawadi\n• Kubadilisha tabia mbaya 1\n• Mfano: Tabia ya kuweka akiba",summary:"THE POWER OF HABIT - MUHTASARI KAMILI\n\n1. ISHARA - KITENDO - ZAWADI\nUkiona pesa (ishara), unaitumia (kitendo), unajisikia vizuri (zawadi). Badilisha kitendo.\n\n2. MFANO WA TANZANIA\nUkiona pesa, weka 2000 kwanza, halafu tumia iliyobaki.\n\n✅ HATUA YA LEO:\nWeka ishara: Kila ukipata pesa, weka akiba kwanza."}
+{id:1,cat:"Biashara",title:"Atomic Habits",author:"James Clear",time:"Dakika 4",book:"ATOMIC HABITS - James Clear\nKITABU KAMILI\n\nSURA 1: MFUMO > MALENGO\nUsiseme nitajiri. Sema nitaweka 2000 kila siku saa 12.\n\nSURA 2: FANYA IWE RAHISI\nWeka kitabu mezani, sio kabatini.\n\nSURA 3: USIKOSE MARA 2\nUkikosa leo, kesho lazima ufanye.\n\nHATUA YA LEO: Soma kurasa 2 sasa.",summary:"🤖 AI STUDYING SUMMARY - ATOMIC HABITS\n\n📌 Wazo Kuu: Maisha yako ni matokeo ya tabia zako ndogo kila siku.\n\n✅ Somo 1: 1% Kila Siku\nUkiboresha 1% kila siku, baada ya mwaka 1 umeboresha 37x.\n\n✅ Somo 2: Fanya Iwe Rahisi\nTabia njema iwe rahisi kuiona. Tabia mbaya iwe ngumu.\nMfano: Weka kitabu mezani.\n\n✅ Somo 3: Usikose Mara 2\nKukosa mara 1 ni ajali. Kukosa mara 2 ni tabia mpya.\n\n🎯 Swali la AI Kujipima:\nTabia gani 1 ukiibadilisha leo, maisha yako yatabadilika?\n\n✅ HATUA YA LEO: Soma kurasa 2 za muhtasari huu sasa."},
+{id:2,cat:"Biashara",title:"Business Adventures",author:"John Brooks",time:"Dakika 6",book:"BUSINESS ADVENTURES - John Brooks\nKITABU KAMILI\n\nSURA 1: KILA BIASHARA KUBWA INA SIKU MBAYA\nXerox ilikaribia kufa mara 3.\n\nSURA 2: WATEJA NDIO KILA KITU\nFord Edsel ilifeli kwa sababu hawakuwasikiliza wateja.\n\nHATUA YA LEO: Uliza mteja 1: Nini nikiboreshe?",summary:"🤖 AI STUDYING SUMMARY - BUSINESS ADVENTURES\n\n📌 Wazo Kuu: Kila kampuni kubwa ilikaribia kufa.\n\n✅ Somo 1: Siku Mbaya ni Kawaida\nXerox, Ford, Apple zote zilipitia.\n\n✅ Somo 2: Sikiliza Wateja\nFord Edsel ilifeli kwa kutowasikiliza.\n\n🎯 Swali la AI: Mteja wako wa mwisho alikulalamikia nini?\n\n✅ HATUA YA LEO: Uliza mteja 1: Nini nikiboreshe?"},
+{id:3,cat:"Innovation",title:"Deep Work",author:"Cal Newport",time:"Dakika 5",book:"DEEP WORK - Cal Newport\nKITABU KAMILI\n\nSURA 1: UMAKINI NI PESA\nWatu wanapoteza siku kwenye WhatsApp na TikTok. Fanya kazi masaa 2 bila simu.\n\nSURA 2: PANGA MUDA WA KINA\nSaa 6-8 asubuhi ni bora.\n\nHATUA YA LEO: Zima data masaa 1.",summary:"🤖 AI STUDYING SUMMARY - DEEP WORK\n\n📌 Wazo Kuu: Umakini ndio pesa ya sasa.\n\n✅ Somo 1: Masaa 2 Bila Simu Yanashinda Siku Nzima ya Kubahatisha\n✅ Somo 2: Asubuhi ni Muda Bora wa Ubongo\n\n🎯 Swali la AI: Unaweza kufanya kazi gani masaa 2 bila simu?\n\n✅ HATUA YA LEO: Zima data masaa 1, fanya kazi 1."},
+{id:4,cat:"Biashara",title:"Good to Great",author:"Jim Collins",time:"Dakika 6",book:"GOOD TO GREAT - Jim Collins\nKITABU KAMILI\n\nSURA 1: WATU KWANZA\nChagua watu sahihi kwanza.\n\nSURA 2: NIDHAMU\nMakampuni makubwa sio bahati, ni nidhamu.\n\nHATUA YA LEO: Tathmini timu yako.",summary:"🤖 AI STUDYING SUMMARY - GOOD TO GREAT\n\n📌 Wazo Kuu: Mazuri hayawi makubwa kwa kukosa nidhamu.\n\n✅ Somo 1: Watu Kwanza, Halafu Mwelekeo\n✅ Somo 2: Nidhamu Kila Siku\n\n🎯 Swali la AI: Rafiki zako wanakuvuta juu au chini?\n\n✅ HATUA YA LEO: Tathmini timu yako."},
+{id:5,cat:"Ujasiriamali",title:"How to Win Friends",author:"Dale Carnegie",time:"Dakika 5",book:"HOW TO WIN FRIENDS - Dale Carnegie\nKITABU KAMILI\n\nSURA 1: SIKILIZA ZAIDI\nWateja wanataka kusikilizwa.\n\nSURA 2: MKUMBUKE MTEJA\nMwite kwa jina. Muulize familia yake.\n\nHATUA YA LEO: Mwite mteja 1 kwa jina.",summary:"🤖 AI STUDYING SUMMARY - HOW TO WIN FRIENDS\n\n📌 Wazo Kuu: Watu wanapenda wanaowasikiliza.\n\n✅ Somo 1: Sikiliza Zaidi ya Kuongea\n✅ Somo 2: Mteja kwa Jina Lake\n\n🎯 Swali la AI: Mteja wako wa mwisho alikwambia nini?\n\n✅ HATUA YA LEO: Mwite mteja 1 kwa jina lake."},
+{id:6,cat:"Constructive",title:"Rework",author:"Jason Fried",time:"Dakika 4",book:"REWORK - Jason Fried\nKITABU KAMILI\n\nSURA 1: ANZA NA ULICHONACHO\nHuhitaji ofisi. Anza na simu.\n\nSURA 2: PANGO MFUPI\nPanga wiki 1, sio miaka 5.\n\nHATUA YA LEO: Tumia ulichonacho leo.",summary:"🤖 AI STUDYING SUMMARY - REWORK\n\n📌 Wazo Kuu: Anza na ulichonacho, sio unachotaka.\n\n✅ Somo 1: Ofisi Sio Biashara\n✅ Somo 2: Mpango wa Wiki 1 Unatosha\n\n🎯 Swali la AI: Una nini sasa kinachoweza kukuingizia pesa?\n\n✅ HATUA YA LEO: Tumia kile ulichonacho leo."},
+{id:7,cat:"Uchumi",title:"Rich Dad Poor Dad",author:"Robert Kiyosaki",time:"Dakika 5",book:"RICH DAD POOR DAD - Robert Kiyosaki\nKITABU KAMILI\n\nSURA 1: MALI vs MADENI\nMali inakuingizia pesa. Deni inakutoa pesa.\n\nSURA 2: JIFUNZE PESA\nShule inafundisha ajira, haifundishi pesa.\n\nHATUA YA LEO: Andika vitu vyako 5 - mali au madeni?",summary:"🤖 AI STUDYING SUMMARY - RICH DAD POOR DAD\n\n📌 Wazo Kuu: Tajiri ananunua mali. Maskini ananunua madeni.\n\n✅ Somo 1: Mali = Inakuingizia Pesa\n✅ Somo 2: Deni = Inakutoa Pesa\nMfano: Bodaboda ya kukodisha ni mali. Simu ya mkopo ni deni.\n\n🎯 Swali la AI: Kitu chako cha mwisho ulichonunua ni mali au deni?\n\n✅ HATUA YA LEO: Andika vitu vyako 5."},
+{id:8,cat:"Biashara",title:"Start With Why",author:"Simon Sinek",time:"Dakika 5",book:"START WITH WHY - Simon Sinek\nKITABU KAMILI\n\nSURA 1: ANZA NA KWANINI\nWatu hawanunui unachouza, wananunua kwanini unauza.\n\nHATUA YA LEO: Andika kwanini biashara yako ipo.",summary:"🤖 AI STUDYING SUMMARY - START WITH WHY\n\n📌 Wazo Kuu: Wateja wananunua Kwanini, sio Nini.\n\n✅ Somo 1: Apple inauza 'fikiria tofauti'\n✅ Somo 2: Duka linalosaidia mama lishe linapendwa\n\n🎯 Swali la AI: Kwanini biashara yako ipo?\n\n✅ HATUA YA LEO: Andika kwanini kwa sentensi 1."},
+{id:9,cat:"Creativity",title:"Steal Like an Artist",author:"Austin Kleon",time:"Dakika 4",book:"STEAL LIKE AN ARTIST - Austin Kleon\nKITABU KAMILI\n\nSURA 1: HAKUNA WAZO JIPYA\nKila kitu ni mchanganyiko wa vitu viwili.\n\nSURA 2: IGA HALAFU BADILISHA\nWeka ladha yako ya Kitanzania.\n\nHATUA YA LEO: Changanya biashara 2.",summary:"🤖 AI STUDYING SUMMARY - STEAL LIKE AN ARTIST\n\n📌 Wazo Kuu: Hakuna wazo jipya kabisa.\n\n✅ Somo 1: Iga, Halafu Badilisha\n✅ Somo 2: Wazo Jipya = Mchanganyiko wa 2 Zilizopo\n\n🎯 Swali la AI: Biashara 2 gani ukizichanganya zinakuwa mpya?\n\n✅ HATUA YA LEO: Changanya biashara 2 ziwe 1."},
+{id:10,cat:"Innovation",title:"The Creative Act",author:"Rick Rubin",time:"Dakika 5",book:"THE CREATIVE ACT - Rick Rubin\nKITABU KAMILI\n\nSURA 1: UBUNIFU NI KUANGALIA\nTembea mtaani, angalia matatizo.\n\nSURA 2: ANDIKA KILA SIKU\nDaftari dogo ni silaha.\n\nHATUA YA LEO: Andika mawazo 3.",summary:"🤖 AI STUDYING SUMMARY - THE CREATIVE ACT\n\n📌 Wazo Kuu: Ubunifu ni kuangalia, sio kutengeneza.\n\n✅ Somo 1: Matatizo ni Mawazo\n✅ Somo 2: Andika Kila Siku\n\n🎯 Swali la AI: Matatizo 3 gani umeyaona leo mtaani?\n\n✅ HATUA YA LEO: Andika mawazo 3."},
+{id:11,cat:"Innovation",title:"The Innovator's Dilemma",author:"Clayton Christensen",time:"Dakika 6",book:"THE INNOVATOR'S DILEMMA - Clayton Christensen\nKITABU KAMILI\n\nSURA 1: MAKAMPUNI MAKUBWA HAYAONI WADOGO\nWanawadharau wateja wadogo.\n\nSURA 2: ANZA CHINI\nM-Pesa ilianza na watu wasio na benki.\n\nHATUA YA LEO: Tafuta wateja waliodharauliwa.",summary:"🤖 AI STUDYING SUMMARY - THE INNOVATOR'S DILEMMA\n\n📌 Wazo Kuu: Makampuni makubwa yanafa kwa kuwadharau wadogo.\n\n✅ Somo 1: Anza na Wateja Waliopuuzwa\n✅ Somo 2: M-Pesa ilianza na maskini\n\n🎯 Swali la AI: Nani anapuuzwa na makampuni makubwa hapa kwenu?\n\n✅ HATUA YA LEO: Tafuta wateja hao."},
+{id:12,cat:"Ujasiriamali",title:"The Lean Startup",author:"Eric Ries",time:"Dakika 5",book:"THE LEAN STARTUP - Eric Ries\nKITABU KAMILI\n\nSURA 1: JENGA NDOGO\nTengeneza sampuli 1.\n\nSURA 2: UZA KABLA HUJATENGENEZA\nPost Status. Kama watu 20 wanauliza bei, ndio fungua.\n\nHATUA YA LEO: Post bidhaa 1 Status.",summary:"🤖 AI STUDYING SUMMARY - LEAN STARTUP\n\n📌 Wazo Kuu: Uza kabla hujatengeneza.\n\n✅ Somo 1: Sampuli 1 Inatosha\n✅ Somo 2: Kama Hakuna Anauliza Bei, Usitengeneze\n\n🎯 Swali la AI: Bidhaa gani unaweza kuipost leo Status?\n\n✅ HATUA YA LEO: Post bidhaa 1 leo na bei."},
+{id:13,cat:"How to Think",title:"The Art of War",author:"Sun Tzu",time:"Dakika 5",book:"THE ART OF WAR - Sun Tzu\nKITABU KAMILI\n\nSURA 1: MJUE ADUI WAKO\nTembelea maduka ya jirani.\n\nSURA 2: SHINDA BILA KUPIGANA\nTafuta sehemu wengine hawapo.\n\nHATUA YA LEO: Tembelea mpinzani 1.",summary:"🤖 AI STUDYING SUMMARY - ART OF WAR\n\n📌 Wazo Kuu: Shinda bila kupigana.\n\n✅ Somo 1: Mjue Mpinzani Wako\n✅ Somo 2: Usiingie Vita ya Bei\n\n🎯 Swali la AI: Mpinzani wako anafanya nini vizuri kuliko wewe?\n\n✅ HATUA YA LEO: Tembelea mpinzani 1 leo."},
+{id:14,cat:"Constructive",title:"The Millionaire Next Door",author:"Thomas Stanley",time:"Dakika 5",book:"THE MILLIONAIRE NEXT DOOR - Thomas Stanley\nKITABU KAMILI\n\nSURA 1: MATAJIRI HAWAONEKANI\nWengi huvaa kawaida.\n\nSURA 2: ISHI CHINI YA KIPATO\nKama unapata 500k, ishi kama 300k.\n\nHATUA YA LEO: Punguza matumizi 1.",summary:"🤖 AI STUDYING SUMMARY - MILLIONAIRE NEXT DOOR\n\n📌 Wazo Kuu: Matajiri wa kweli hawaonekani.\n\n✅ Somo 1: Ishi Chini ya Kipato Chako\n✅ Somo 2: Kuonyesha ni Deni\n\n🎯 Swali la AI: Matumizi gani 1 unaweza kupunguza wiki hii?\n\n✅ HATUA YA LEO: Punguza matumizi 1."},
+{id:15,cat:"Constructive",title:"The Power of Habit",author:"Charles Duhigg",time:"Dakika 5",book:"THE POWER OF HABIT - Charles Duhigg\nKITABU KAMILI\n\nSURA 1: ISHARA - KITENDO - ZAWADI\nUkiona pesa, weka 2000 kwanza.\n\nSURA 2: BADILISHA TABIA 1\nUsibadilishe 10. Badilisha 1 kwa mwezi.\n\nHATUA YA LEO: Weka akiba kwanza.",summary:"🤖 AI STUDYING SUMMARY - POWER OF HABIT\n\n📌 Wazo Kuu: Tabia = Ishara + Kitendo + Zawadi\n\n✅ Somo 1: Badilisha Kitendo, Sio Ishara\n✅ Somo 2: Tabia 1 kwa Mwezi\n\n🎯 Swali la AI: Tabia gani 1 inakula pesa yako?\n\n✅ HATUA YA LEO: Weka akiba kwanza ukiona pesa."},
+{id:16,cat:"Uchumi",title:"Psychology of Money",author:"Morgan Housel",time:"Dakika 4",book:"PSYCHOLOGY OF MONEY - Morgan Housel\nKITABU KAMILI\n\nSURA 1: UTAJIRI NI KILE USICHOKITUMIA\nSimu kubwa ni matumizi, sio utajiri.\n\nSURA 2: MUDA NI SILAHA\nTsh 10,000 kila wiki kwa miaka 10 ni kubwa.\n\nHATUA YA LEO: Weka akiba 2000.",summary:"🤖 AI STUDYING SUMMARY - PSYCHOLOGY OF MONEY\n\n📌 Wazo Kuu: Utajiri ni tabia, sio akili.\n\n✅ Somo 1: Utajiri = Kile Usichokitumia\n✅ Somo 2: Muda Unashinda Bahati\n\n🎯 Swali la AI: Unatumia pesa ngapi kuonyesha watu?\n\n✅ HATUA YA LEO: Weka akiba 2000 leo."},
+{id:17,cat:"How to Think",title:"Think and Grow Rich",author:"Napoleon Hill",time:"Dakika 5",book:"THINK AND GROW RICH - Napoleon Hill\nKITABU KAMILI\n\nSURA 1: DESIRE - TAMBUA KWA NAMBA\nSio nataka pesa. Ni nataka Tsh 5M kwa miezi 6 kwa kuuza nini?\n\nSURA 2: FAITH\nJiamini kabla hujapata matokeo.\n\nHATUA YA LEO: Andika lengo 1.",summary:"🤖 AI STUDYING SUMMARY - THINK AND GROW RICH\n\n📌 Wazo Kuu: Mawazo yanageuka kuwa utajiri ukiwa na namba.\n\n✅ Somo 1: Lengo Lazima Liwe na Namba na Tarehe\n✅ Somo 2: Jiamini Kabla Hujapata Matokeo\n\n🎯 Swali la AI: Lengo lako la miezi 6 ni nini kwa namba?\n\n✅ HATUA YA LEO: Andika lengo 1 kwa namba na tarehe."},
+{id:18,cat:"How to Think",title:"Thinking, Fast and Slow",author:"Daniel Kahneman",time:"Dakika 6",book:"THINKING, FAST AND SLOW - Daniel Kahneman\nKITABU KAMILI\n\nSURA 1: MFUMO 1 - HARAKA\nUnanunua kwa sababu umeiona.\n\nSURA 2: MFUMO 2 - POLEPOLE\nUliza: Ninahitaji kweli?\n\nHATUA YA LEO: Subiri masaa 24.",summary:"🤖 AI STUDYING SUMMARY - THINKING FAST AND SLOW\n\n📌 Wazo Kuu: Ubongo una mifumo 2 - haraka na polepole.\n\n✅ Somo 1: Mfumo 1: Hisia - Inakufanya ununue haraka\n✅ Somo 2: Mfumo 2: Akili - Inakuuliza 'Ninahitaji kweli?'\n\n🎯 Swali la AI: Mara ya mwisho ulinunua kwa hisia ni lini?\n\n✅ HATUA YA LEO: Kabla hujanunua kikubwa, subiri masaa 24."},
+{id:19,cat:"Innovation",title:"Where Good Ideas Come From",author:"Steven Johnson",time:"Dakika 5",book:"WHERE GOOD IDEAS COME FROM - Steven Johnson\nKITABU KAMILI\n\nSURA 1: MAWAZO HAYAJI GAFLA\nYanakuja baada ya kuona matatizo mengi.\n\nSURA 2: CHANGANYA MAWAZO MAWILI\nM-Pesa + Bodaboda = huduma mpya.\n\nHATUA YA LEO: Andika matatizo 3.",summary:"🤖 AI STUDYING SUMMARY - WHERE GOOD IDEAS COME FROM\n\n📌 Wazo Kuu: Mawazo makubwa ni mchanganyiko wa mawazo 2.\n\n✅ Somo 1: Mawazo Hayaji Gafla\n✅ Somo 2: Changanya Mawazo 2\n\n🎯 Swali la AI: Matatizo 3 gani umeyaona leo?\n\n✅ HATUA YA LEO: Andika matatizo 3 mtaani kwako."},
+{id:20,cat:"Biashara",title:"Zero to One",author:"Peter Thiel",time:"Dakika 5",book:"ZERO TO ONE - Peter Thiel\nKITABU KAMILI\n\nSURA 1: USIKOPI\nKama kuna maduka 10 ya nguo, usifungue la 11.\n\nSURA 2: ANZA NDOGO\nAnza na watu 100 unaowajua.\n\nSURA 3: SIRI YAKO NI NINI?\nAndika siri 1 kuhusu wateja wako.\n\nHATUA YA LEO: Andika siri 1.",summary:"🤖 AI STUDYING SUMMARY - ZERO TO ONE\n\n📌 Wazo Kuu: Usikopi. Tengeneza kitu kipya kidogo.\n\n✅ Somo 1: Usifungue Duka la 11 Kama Kuna 10\n✅ Somo 2: Anza na Watu 100, Sio Tanzania Nzima\n✅ Somo 3: Kila Biashara Kubwa Inaanza na Siri\n\n🎯 Swali la AI: Siri gani unaijua kuhusu wateja wako?\n\n✅ HATUA YA LEO: Andika siri 1 uliyonayo."}
 ];
+
+// BINARY SEARCH - Vitabu vimepangwa kwa alfabeti
+const sortedBooks=[...books].sort((a,b)=>a.title.toLowerCase().localeCompare(b.title.toLowerCase()));
+
+function binarySearch(query){
+let q=query.toLowerCase().trim();
+let left=0, right=sortedBooks.length-1, steps=[];
+while(left<=right){
+let mid=Math.floor((left+right)/2);
+let midTitle=sortedBooks[mid].title.toLowerCase();
+steps.push(`Hatua ${steps.length+1}: Kuangalia "${sortedBooks[mid].title}" [${left} - ${right}]`);
+if(midTitle===q){steps.push(`✅ IMEPATIKANA: ${sortedBooks[mid].title}`);return {found:sortedBooks[mid],steps};}
+if(midTitle<q){left=mid+1;}else{right=mid-1;}
+}
+return {found:null,steps};
+}
+
 const allCats=["Yote","Biashara","Ujasiriamali","Uchumi","Creativity","Innovation","Constructive","How to Think"];
 let active="Yote";
 function renderCats(){document.getElementById("cats").innerHTML=allCats.map(c=>`<button class="${c===active?'active':''}" onclick="setCat('${c}')">${c}</button>`).join("");}
-function setCat(c){active=c;renderCats();filterBooks();}
-function filterBooks(){
-let q=document.getElementById("search").value.toLowerCase();
-let list=books.filter(b=>(active==="Yote"||b.cat===active)&&(b.title.toLowerCase().includes(q)||b.cat.toLowerCase().includes(q)||b.learn.toLowerCase().includes(q)));
-document.getElementById("grid").innerHTML=list.map(b=>`
-<div class="card">
-<div class="badge">${b.cat.toUpperCase()}</div>
-<h3>${b.title}</h3>
-<p class="meta">${b.author} • ⏱️ ${b.time} • ${b.pages}</p>
-<div class="learn">${b.learn.replaceAll("\n","<br>")}</div>
-<button class="btn b1" onclick="readBook(${b.id})">📖 SOMA MUHTASARI - BURE</button>
-<button class="btn b2" onclick="downloadBook(${b.id})">⬇️ PAKUA MUHTASARI</button>
-<button class="btn b3" onclick="alert('Kitabu Kamili kinakuja hivi karibuni. Soma Muhtasari kwanza!')">📚 KITABU KAMILI - INAKUJA</button>
-</div>`).join("")||"<p style='text-align:center;padding:20px'>Hakuna kitabu. Jaribu neno lingine.</p>";
-}
-function readBook(id){let b=books.find(x=>x.id===id);document.getElementById("rTitle").innerText=b.title+" - Muhtasari";document.getElementById("readerBody").innerText=b.summary;document.getElementById("reader").style.display="flex";}
-function closeReader(){document.getElementById("reader").style.display="none";}
-function downloadBook(id){let b=books.find(x=>x.id===id);let blob=new Blob([b.summary],{type:"text/plain"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=b.title+" - Muhtasari.txt";a.click();}
-renderCats();filterBooks();
-</script>
-<footer>Maktaba Yangu © 2026 • Imetengenezwa kwa Watanzania<br>Muhtasari ni wa kujifunza. Kitabu kamili ni haki ya mwandishi.</footer>
-</body>
-</html>
+function setCat(c){active=c;renderCats();doBinarySearch();}
+
+function doBinarySearch(){
+let q=document.getElementById("search").value.trim();
+let box=document.getElementById("binaryBox");
+let list=[];
+if(q===""){
+box.style.display="none";
+list=books.filter(b=>active==="Yote"||b.cat===active);
+}else{
+let res=binarySearch(q);
+box.style.display="block";
+if(res.found){
+box.innerHTML=`<b>
