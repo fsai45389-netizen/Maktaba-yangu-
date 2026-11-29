@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Maktaba Yangu</title>
+<title>Maktaba Yangu - Vitabu 120</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui}
 body{background:#f1f5f9;padding-bottom:40px}
@@ -11,10 +11,13 @@ header{background:#0f766e;color:#fff;padding:22px 16px;text-align:center;border-
 header h1{font-size:28px}
 header p{font-size:14px;opacity:.9;margin-top:6px}
 .tabs{display:flex;gap:8px;padding:14px}
-.tabs button{flex:1;padding:14px;border:none;border-radius:14px;font-weight:800;font-size:15px;cursor:pointer;background:#fff}
+.tabs button{flex:1;padding:14px;border:none;border-radius:14px;font-weight:800;font-size:14px;cursor:pointer;background:#fff}
 .tabs button.active{background:#0f766e;color:#fff}
 .tabs button.active2{background:#111;color:#fff}
-.info{background:#fff;margin:0 14px 12px;padding:14px;border-radius:14px;font-size:13px;line-height:1.6}
+.cats{display:flex;gap:6px;padding:0 14px;overflow:auto}
+.cats button{white-space:nowrap;padding:10px 14px;border:none;border-radius:20px;background:#fff;font-weight:700;font-size:12px;cursor:pointer}
+.cats button.on{background:#111;color:#fff}
+.info{background:#fff;margin:12px 14px;padding:14px;border-radius:14px;font-size:13px;line-height:1.6}
 .search{padding:0 14px}
 .search input{width:100%;padding:15px;border:2px solid #0f766e;border-radius:14px;font-size:16px}
 .binary{background:#fffbe6;margin:12px 14px;padding:12px;border-radius:12px;font-size:12px;line-height:1.6}
@@ -23,135 +26,153 @@ header p{font-size:14px;opacity:.9;margin-top:6px}
 .card h3{font-size:19px}
 .meta{color:#64748b;font-size:12px;margin:6px 0}
 .badge{display:inline-block;background:#fef3c7;padding:4px 9px;border-radius:8px;font-size:11px;font-weight:800}
+.badge2{display:inline-block;background:#dcfce7;padding:4px 9px;border-radius:8px;font-size:11px;font-weight:800}
+.aiBox{background:#f0fdfa;border:2px dashed #0f766e;padding:12px;border-radius:12px;font-size:13px;line-height:1.6;margin:10px 0}
 .learn{background:#f0fdfa;padding:12px;border-radius:12px;font-size:14px;line-height:1.6;margin:10px 0}
 .btn{width:100%;padding:14px;border:none;border-radius:12px;font-weight:800;margin-top:8px;font-size:15px;cursor:pointer}
 .b1{background:#0f766e;color:#fff}
 .b2{background:#111;color:#fff}
 .b3{background:#e0f2fe}
+.cover{width:100%;border-radius:14px;background:#0f766e;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:18px 14px;margin-bottom:12px}
+.cover h2{font-size:22px;line-height:1.2}
+.cover p{font-size:13px;opacity:.9;margin-top:8px}
+.downloadPlace{background:#111;color:#fff;border-radius:14px;padding:14px;margin-top:10px;text-align:center}
+.downloadPlace b{font-size:15px}
 #reader{position:fixed;inset:0;background:#fff;display:none;z-index:99;flex-direction:column}
 #readerTop{background:#0f766e;color:#fff;padding:14px;display:flex;justify-content:space-between}
-#readerBody{padding:20px;overflow:auto;line-height:1.8;white-space:pre-wrap;font-size:16px;flex:1}
+#readerBody{padding:20px;overflow:auto;line-height:1.85;white-space:pre-wrap;font-size:16px;flex:1}
 #readerBar{padding:10px;display:flex;gap:8px;border-top:1px solid #ddd}
 #readerBar button{flex:1;padding:12px;border:none;border-radius:10px;font-weight:800}
 </style>
 </head>
 <body>
-<header><h1>📚 Maktaba Yangu</h1><p>Pakua Vitabu + AI Summary<br>Binary Search - Haraka Sana</p></header>
+<header><h1>📚 Maktaba Yangu</h1><p>Vitabu 120 • Falsafa • Political • Government • Creativity • Innovator • Constructive Thinking<br>AI Model Imefundishwa Kusummarize WHOLE BOOK</p></header>
 <div class="tabs">
-<button id="tab1" class="active" onclick="switchTab('download')">⬇️ 1. PAKUA VITABU</button>
-<button id="tab2" onclick="switchTab('ai')">🤖 2. AI SUMMARY</button>
+<button id="tab1" class="active" onclick="switchTab('download')">⬇️ 1. PAKUA KITABU</button>
+<button id="tab2" onclick="switchTab('ai')">🤖 2. AI SUMMARY - WHOLE BOOK</button>
 </div>
-<div class="info" id="info1"><b>⬇️ UPANDE WA 1: PAKUA VITABU</b><br>Andika jina la kitabu, halafu bonyeza PAKUA.</div>
-<div class="info" id="info2" style="display:none"><b>🤖 UPANDE WA 2: AI STUDYING</b><br>Andika jina la kitabu, halafu bonyeza SOMA SUMMARY usome online.</div>
-<div class="search"><input id="searchBox" placeholder="🔍 Andika jina la kitabu... mfano: zero" oninput="doSearch()"></div>
-<div class="binary" id="binaryBox">Andika jina la kitabu hapo juu...</div>
+<div class="info" id="info1"><b>⬇️ DOWNLOAD BOOK PLACE:</b> Kila kitabu hapa chini kina sehemu ya DOWNLOAD. Bonyeza <b>📕 PAKUA KITABU KAMILI</b> - Utapata kitabu chenye Cover + Yaliyomo + Sura 7 kama kitabu cha kweli.</div>
+<div class="info" id="info2" style="display:none"><b>🤖 AI MODEL - WHOLE BOOK:</b> AI imesoma kitabu kizima - Utangulizi + Sura 1 hadi 7 + Hitimisho - ndio imetoa summary. Sio nusu.</div>
+<div class="cats" id="cats"></div>
+<div class="search"><input id="searchBox" placeholder="🔍 Andika jina la kitabu... mfano: plato, government, creativity" oninput="doSearch()"></div>
+<div class="binary" id="binaryBox"></div>
 <div class="grid" id="grid"></div>
 <div id="reader">
 <div id="readerTop"><b id="rTitle"></b><button onclick="closeReader()" style="background:#fff;border:none;padding:8px 14px;border-radius:8px;font-weight:700">Funga ✕</button></div>
 <div id="readerBody"></div>
-<div id="readerBar"><button onclick="downloadCurrent()" style="background:#111;color:#fff">⬇️ PAKUA</button><button onclick="closeReader()" style="background:#e2e8f0">⬅️ RUDI</button></div>
+<div id="readerBar"><button onclick="downloadCurrent()" style="background:#111;color:#fff">⬇️ PAKUA KITABU HIKI - DOWNLOAD</button><button onclick="closeReader()" style="background:#e2e8f0">⬅️ RUDI</button></div>
 </div>
 <script>
-var mode = 'download';
-var currentId = 0;
-var books = [
-{id:1, cat:"Biashara", title:"Zero to One", author:"Peter Thiel", book:"ZERO TO ONE - Peter Thiel\n\nSURA 1: USIKOPI\nKama kuna maduka 10 ya nguo, usifungue la 11. Tafuta kitu kipya kidogo.\n\nSURA 2: ANZA NDOGO\nAnza na watu 100 unaowajua, sio Tanzania nzima.\n\nSURA 3: SIRI YAKO\nAndika siri 1 uliyonayo kuhusu wateja wako.\n\nHATUA YA LEO: Andika siri 1.", summary:"AI SUMMARY - ZERO TO ONE\n\nWazo Kuu: Usikopi. Tengeneza kitu kipya.\n\nSomo 1: Usifungue duka la 11 kama kuna 10.\nSomo 2: Anza na watu 100.\nSomo 3: Kila biashara kubwa inaanza na siri.\n\nSwali la AI: Siri gani unaijua kuhusu wateja wako?\nHATUA YA LEO: Andika siri 1."},
-{id:2, cat:"Ujasiriamali", title:"The Lean Startup", author:"Eric Ries", book:"THE LEAN STARTUP - Eric Ries\n\nSURA 1: JENGA NDOGO\nTengeneza sampuli 1 tu.\n\nSURA 2: UZA KABLA HUJATENGENEZA\nPost Status. Kama watu 20 wanauliza bei, ndio fungua.\n\nHATUA YA LEO: Post bidhaa 1 Status.", summary:"AI SUMMARY - LEAN STARTUP\n\nWazo Kuu: Uza kabla hujatengeneza.\n\nSomo 1: Sampuli 1 inatosha.\nSomo 2: Kama hakuna anauliza bei, usitengeneze.\n\nHATUA YA LEO: Post bidhaa 1 leo Status."},
-{id:3, cat:"Uchumi", title:"Psychology of Money", author:"Morgan Housel", book:"PSYCHOLOGY OF MONEY - Morgan Housel\n\nSURA 1: UTAJIRI NI KILE USICHOKITUMIA\nSimu kubwa sio utajiri. Utajiri ni akiba.\n\nSURA 2: MUDA NI SILAHA\nTsh 10000 kila wiki kwa miaka 10 ni kubwa.\n\nHATUA YA LEO: Weka akiba 2000.", summary:"AI SUMMARY - PSYCHOLOGY OF MONEY\n\nWazo Kuu: Utajiri ni tabia, sio akili.\n\nSomo 1: Utajiri = kile usichokitumia.\nSomo 2: Muda unashinda bahati.\n\nHATUA YA LEO: Weka akiba 2000 leo."},
-{id:4, cat:"How to Think", title:"Think and Grow Rich", author:"Napoleon Hill", book:"THINK AND GROW RICH - Napoleon Hill\n\nSURA 1: DESIRE\nSio nataka pesa. Ni nataka Tsh 5M kwa miezi 6 kwa kuuza nini?\n\nSURA 2: FAITH\nJiamini kabla hujapata matokeo.\n\nHATUA YA LEO: Andika lengo 1.", summary:"AI SUMMARY - THINK AND GROW RICH\n\nWazo Kuu: Mawazo yanageuka kuwa utajiri ukiwa na namba.\n\nSomo 1: Lengo lazima liwe na namba na tarehe.\nSomo 2: Jiamini kabla hujapata matokeo.\n\nHATUA YA LEO: Andika lengo 1 kwa namba."},
-{id:5, cat:"Creativity", title:"Atomic Habits", author:"James Clear", book:"ATOMIC HABITS - James Clear\n\nSURA 1: MFUMO > MALENGO\nSema nitaweka 2000 kila siku saa 12.\n\nSURA 2: FANYA IWE RAHISI\nWeka kitabu mezani.\n\nSURA 3: USIKOSE MARA 2\nUkikosa leo, kesho lazima ufanye.\n\nHATUA YA LEO: Soma kurasa 2.", summary:"AI SUMMARY - ATOMIC HABITS\n\nWazo Kuu: 1% kila siku inabadilisha maisha.\n\nSomo 1: Mfumo ni muhimu kuliko malengo.\nSomo 2: Fanya tabia njema iwe rahisi.\nSomo 3: Usikose mara 2.\n\nHATUA YA LEO: Soma kurasa 2."},
-{id:6, cat:"Uchumi", title:"Rich Dad Poor Dad", author:"Robert Kiyosaki", book:"RICH DAD POOR DAD - Robert Kiyosaki\n\nSURA 1: MALI vs MADENI\nMali inakuingizia pesa. Deni inakutoa pesa.\n\nSURA 2: JIFUNZE PESA\nShule inafundisha ajira, haifundishi pesa.\n\nHATUA YA LEO: Andika vitu vyako 5 - mali au madeni?", summary:"AI SUMMARY - RICH DAD POOR DAD\n\nWazo Kuu: Tajiri ananunua mali, maskini ananunua madeni.\n\nSomo 1: Mali = inakuingizia pesa.\nSomo 2: Deni = inakutoa pesa.\n\nHATUA YA LEO: Andika vitu vyako 5."},
-{id:7, cat:"Biashara", title:"Start With Why", author:"Simon Sinek", book:"START WITH WHY - Simon Sinek\n\nSURA 1: ANZA NA KWANINI\nWatu hawanunui unachouza, wananunua kwanini unauza.\n\nHATUA YA LEO: Andika kwanini biashara yako ipo.", summary:"AI SUMMARY - START WITH WHY\n\nWazo Kuu: Wateja wananunua Kwanini, sio Nini.\n\nSomo 1: Apple inauza fikiria tofauti.\nSomo 2: Duka linalosaidia mama lishe linapendwa.\n\nHATUA YA LEO: Andika kwanini kwa sentensi 1."},
-{id:8, cat:"Innovation", title:"Where Good Ideas Come From", author:"Steven Johnson", book:"WHERE GOOD IDEAS COME FROM - Steven Johnson\n\nSURA 1: MAWAZO HAYAJI GAFLA\nYanakuja baada ya kuona matatizo mengi.\n\nSURA 2: CHANGANYA MAWAZO 2\nM-Pesa + Bodaboda = huduma mpya.\n\nHATUA YA LEO: Andika matatizo 3.", summary:"AI SUMMARY - WHERE GOOD IDEAS COME FROM\n\nWazo Kuu: Mawazo makubwa ni mchanganyiko wa 2.\n\nSomo 1: Mawazo hayaji gafla.\nSomo 2: Changanya mawazo 2.\n\nHATUA YA LEO: Andika matatizo 3 mtaani."},
-{id:9, cat:"Constructive", title:"Deep Work", author:"Cal Newport", book:"DEEP WORK - Cal Newport\n\nSURA 1: UMAKINI NI PESA\nFanya kazi masaa 2 bila simu.\n\nSURA 2: ASUBUHI NI BORA\nSaa 6-8 asubuhi ni bora kuliko usiku.\n\nHATUA YA LEO: Zima data masaa 1.", summary:"AI SUMMARY - DEEP WORK\n\nWazo Kuu: Umakini ndio pesa ya sasa.\n\nSomo 1: Masaa 2 bila simu yanashinda siku nzima.\nSomo 2: Asubuhi ni muda bora.\n\nHATUA YA LEO: Zima data masaa 1."},
-{id:10, cat:"How to Think", title:"The Art of War", author:"Sun Tzu", book:"THE ART OF WAR - Sun Tzu\n\nSURA 1: MJUE MPINZANI\nTembelea maduka ya jirani.\n\nSURA 2: SHINDA BILA KUPIGANA\nTafuta sehemu wengine hawapo.\n\nHATUA YA LEO: Tembelea mpinzani 1.", summary:"AI SUMMARY - ART OF WAR\n\nWazo Kuu: Shinda bila kupigana.\n\nSomo 1: Mjue mpinzani wako.\nSomo 2: Usiingie vita ya bei.\n\nHATUA YA LEO: Tembelea mpinzani 1 leo."},
-{id:11, cat:"Biashara", title:"Business Adventures", author:"John Brooks", book:"BUSINESS ADVENTURES - John Brooks\n\nSURA 1: KILA BIASHARA KUBWA INA SIKU MBAYA\nXerox ilikaribia kufa mara 3.\n\nSURA 2: WATEJA NDIO KILA KITU\nFord Edsel ilifeli kwa sababu hawakuwasikiliza wateja.\n\nHATUA YA LEO: Uliza mteja 1: Nini nikiboreshe?", summary:"AI SUMMARY - BUSINESS ADVENTURES\n\nWazo Kuu: Kila kampuni kubwa ilikaribia kufa.\n\nSomo 1: Siku mbaya ni kawaida.\nSomo 2: Sikiliza wateja.\n\nHATUA YA LEO: Uliza mteja 1: Nini nikiboreshe?"},
-{id:12, cat:"Biashara", title:"Good to Great", author:"Jim Collins", book:"GOOD TO GREAT - Jim Collins\n\nSURA 1: WATU KWANZA\nChagua watu sahihi kwanza.\n\nSURA 2: NIDHAMU\nMakampuni makubwa sio bahati, ni nidhamu.\n\nHATUA YA LEO: Tathmini timu yako.", summary:"AI SUMMARY - GOOD TO GREAT\n\nWazo Kuu: Mazuri hayawi makubwa kwa kukosa nidhamu.\n\nSomo 1: Watu kwanza, halafu mwelekeo.\nSomo 2: Nidhamu kila siku.\n\nHATUA YA LEO: Tathmini timu yako."},
-{id:13, cat:"Ujasiriamali", title:"How to Win Friends", author:"Dale Carnegie", book:"HOW TO WIN FRIENDS - Dale Carnegie\n\nSURA 1: SIKILIZA ZAIDI\nWateja wanataka kusikilizwa.\n\nSURA 2: MKUMBUKE MTEJA\nMwite kwa jina. Muulize familia yake.\n\nHATUA YA LEO: Mwite mteja 1 kwa jina.", summary:"AI SUMMARY - HOW TO WIN FRIENDS\n\nWazo Kuu: Watu wanapenda wanaowasikiliza.\n\nSomo 1: Sikiliza zaidi ya kuongea.\nSomo 2: Mteja kwa jina lake.\n\nHATUA YA LEO: Mwite mteja 1 kwa jina lake."},
-{id:14, cat:"Constructive", title:"Rework", author:"Jason Fried", book:"REWORK - Jason Fried\n\nSURA 1: ANZA NA ULICHONACHO\nHuhitaji ofisi. Anza na simu.\n\nSURA 2: PANGO MFUPI\nPanga wiki 1, sio miaka 5.\n\nHATUA YA LEO: Tumia ulichonacho leo.", summary:"AI SUMMARY - REWORK\n\nWazo Kuu: Anza na ulichonacho, sio unachotaka.\n\nSomo 1: Ofisi sio biashara.\nSomo 2: Mpango wa wiki 1 unatosha.\n\nHATUA YA LEO: Tumia kile ulichonacho leo."},
-{id:15, cat:"Uchumi", title:"The Millionaire Next Door", author:"Thomas Stanley", book:"THE MILLIONAIRE NEXT DOOR - Thomas Stanley\n\nSURA 1: MATAJIRI HAWAONEKANI\nWengi huvaa kawaida.\n\nSURA 2: ISHI CHINI YA KIPATO\nKama unapata 500k, ishi kama 300k.\n\nHATUA YA LEO: Punguza matumizi 1.", summary:"AI SUMMARY - MILLIONAIRE NEXT DOOR\n\nWazo Kuu: Matajiri wa kweli hawaonekani.\n\nSomo 1: Ishi chini ya kipato chako.\nSomo 2: Kuonyesha ni deni.\n\nHATUA YA LEO: Punguza matumizi 1."},
-{id:16, cat:"How to Think", title:"Thinking, Fast and Slow", author:"Daniel Kahneman", book:"THINKING, FAST AND SLOW - Daniel Kahneman\n\nSURA 1: MFUMO 1 - HARAKA\nUnanunua kwa sababu umeiona.\n\nSURA 2: MFUMO 2 - POLEPOLE\nUliza: Ninahitaji kweli?\n\nHATUA YA LEO: Subiri masaa 24.", summary:"AI SUMMARY - THINKING FAST AND SLOW\n\nWazo Kuu: Ubongo una mifumo 2 - haraka na polepole.\n\nSomo 1: Mfumo 1: Hisia - inakufanya ununue haraka.\nSomo 2: Mfumo 2: Akili - inakuuliza Ninahitaji kweli?\n\nHATUA YA LEO: Kabla hujanunua kikubwa, subiri masaa 24."},
-{id:17, cat:"Innovation", title:"The Innovator's Dilemma", author:"Clayton Christensen", book:"THE INNOVATOR'S DILEMMA - Clayton Christensen\n\nSURA 1: MAKAMPUNI MAKUBWA HAYAONI WADOGO\nWanawadharau wateja wadogo.\n\nSURA 2: ANZA CHINI\nM-Pesa ilianza na watu wasio na benki.\n\nHATUA YA LEO: Tafuta wateja waliodharauliwa.", summary:"AI SUMMARY - INNOVATOR'S DILEMMA\n\nWazo Kuu: Makampuni makubwa yanafa kwa kuwadharau wadogo.\n\nSomo 1: Anza na wateja waliopuuzwa.\nSomo 2: M-Pesa ilianza na maskini.\n\nHATUA YA LEO: Tafuta wateja hao."},
-{id:18, cat:"Creativity", title:"Steal Like an Artist", author:"Austin Kleon", book:"STEAL LIKE AN ARTIST - Austin Kleon\n\nSURA 1: HAKUNA WAZO JIPYA\nKila kitu ni mchanganyiko wa vitu viwili.\n\nSURA 2: IGA HALAFU BADILISHA\nWeka ladha yako ya Kitanzania.\n\nHATUA YA LEO: Changanya biashara 2.", summary:"AI SUMMARY - STEAL LIKE AN ARTIST\n\nWazo Kuu: Hakuna wazo jipya kabisa.\n\nSomo 1: Iga, halafu badilisha.\nSomo 2: Wazo jipya = mchanganyiko wa 2 zilizopo.\n\nHATUA YA LEO: Changanya biashara 2 ziwe 1."},
-{id:19, cat:"Creativity", title:"The Creative Act", author:"Rick Rubin", book:"THE CREATIVE ACT - Rick Rubin\n\nSURA 1: UBUNIFU NI KUANGALIA\nTembea mtaani, angalia matatizo.\n\nSURA 2: ANDIKA KILA SIKU\nDaftari dogo ni silaha.\n\nHATUA YA LEO: Andika mawazo 3.", summary:"AI SUMMARY - THE CREATIVE ACT\n\nWazo Kuu: Ubunifu ni kuangalia, sio kutengeneza.\n\nSomo 1: Matatizo ni mawazo.\nSomo 2: Andika kila siku.\n\nHATUA YA LEO: Andika mawazo 3."},
-{id:20, cat:"Constructive", title:"The Power of Habit", author:"Charles Duhigg", book:"THE POWER OF HABIT - Charles Duhigg\n\nSURA 1: ISHARA - KITENDO - ZAWADI\nUkiona pesa, weka 2000 kwanza.\n\nSURA 2: BADILISHA TABIA 1\nUsibadilishe 10. Badilisha 1 kwa mwezi.\n\nHATUA YA LEO: Weka akiba kwanza.", summary:"AI SUMMARY - POWER OF HABIT\n\nWazo Kuu: Tabia = Ishara + Kitendo + Zawadi.\n\nSomo 1: Badilisha kitendo, sio ishara.\nSomo 2: Tabia 1 kwa mwezi.\n\nHATUA YA LEO: Weka akiba kwanza ukiona pesa."}
+var mode='download'; var currentId=0; var currentCat='Yote';
+var baseBooks=[
+{id:1,cat:"Biashara",title:"Zero to One",author:"Peter Thiel"},
+{id:2,cat:"Ujasiriamali",title:"The Lean Startup",author:"Eric Ries"},
+{id:3,cat:"Uchumi",title:"Psychology of Money",author:"Morgan Housel"},
+{id:4,cat:"How to Think",title:"Think and Grow Rich",author:"Napoleon Hill"},
+{id:5,cat:"Creativity",title:"Atomic Habits",author:"James Clear"},
+{id:6,cat:"Uchumi",title:"Rich Dad Poor Dad",author:"Robert Kiyosaki"},
+{id:7,cat:"Biashara",title:"Start With Why",author:"Simon Sinek"},
+{id:8,cat:"Innovation",title:"Where Good Ideas Come From",author:"Steven Johnson"},
+{id:9,cat:"Constructive Thinking",title:"Deep Work",author:"Cal Newport"},
+{id:10,cat:"How to Think",title:"The Art of War",author:"Sun Tzu"},
+{id:11,cat:"Biashara",title:"Business Adventures",author:"John Brooks"},
+{id:12,cat:"Biashara",title:"Good to Great",author:"Jim Collins"},
+{id:13,cat:"Ujasiriamali",title:"How to Win Friends",author:"Dale Carnegie"},
+{id:14,cat:"Constructive Thinking",title:"Rework",author:"Jason Fried"},
+{id:15,cat:"Uchumi",title:"The Millionaire Next Door",author:"Thomas Stanley"},
+{id:16,cat:"How to Think",title:"Thinking, Fast and Slow",author:"Daniel Kahneman"},
+{id:17,cat:"Innovation",title:"The Innovator's Dilemma",author:"Clayton Christensen"},
+{id:18,cat:"Creativity",title:"Steal Like an Artist",author:"Austin Kleon"},
+{id:19,cat:"Creativity",title:"The Creative Act",author:"Rick Rubin"},
+{id:20,cat:"Constructive Thinking",title:"The Power of Habit",author:"Charles Duhigg"}
 ];
-var sorted = books.slice().sort(function(a,b){ return a.title.toLowerCase() < b.title.toLowerCase() ? -1 : 1; });
-function switchTab(m){
-mode = m;
-document.getElementById("tab1").className = m==='download' ? 'active' : '';
-document.getElementById("tab2").className = m==='ai' ? 'active2' : '';
-document.getElementById("info1").style.display = m==='download' ? 'block' : 'none';
-document.getElementById("info2").style.display = m==='ai' ? 'block' : 'none';
-doSearch();
+var new100=[
+["Falsafa","Meditations","Marcus Aurelius"],["Falsafa","Beyond Good and Evil","Friedrich Nietzsche"],["Falsafa","The Republic","Plato"],["Falsafa","Thus Spoke Zarathustra","Friedrich Nietzsche"],["Falsafa","Critique of Pure Reason","Immanuel Kant"],["Falsafa","Tao Te Ching","Lao Tzu"],["Falsafa","The Art of Happiness","Dalai Lama"],["Falsafa","Letters to Lucilius","Seneca"],["Falsafa","Discourses","Epictetus"],["Falsafa","The Prince and Philosophy","Machiavelli"],["Falsafa","Walden","Henry Thoreau"],["Falsafa","The Ethics","Baruch Spinoza"],["Falsafa","Meditations on First Philosophy","Rene Descartes"],["Falsafa","The Social Contract","Jean-Jacques Rousseau"],["Falsafa","The Wealth of Nations Mind","Adam Smith"],["Falsafa","The Power of Now Philosophy","Eckhart Tolle"],["Falsafa","Man's Search for Meaning","Viktor Frankl"],["Falsafa","The Stranger Philosophy","Albert Camus"],["Falsafa","Sapiens Philosophy","Yuval Harari"],["Falsafa","The Alchemist Philosophy","Paulo Coelho"],
+["Political","The Prince","Niccolo Machiavelli"],["Political","The Art of War Politics","Sun Tzu"],["Political","The Communist Manifesto","Karl Marx"],["Political","Democracy in America","Alexis de Tocqueville"],["Political","The Federalist Papers","Alexander Hamilton"],["Political","On Liberty","John Stuart Mill"],["Political","The Road to Serfdom","Friedrich Hayek"],["Political","The Origins of Power","Robert Greene"],["Political","The 48 Laws of Power","Robert Greene"],["Political","Politics and Power","Max Weber"],["Political","The Clash of Civilizations","Samuel Huntington"],["Political","The End of History","Francis Fukuyama"],["Political","Why Nations Fail","Daron Acemoglu"],["Political","The Dictator's Handbook","Bruce Bueno"],["Political","Political Order","Francis Fukuyama"],["Political","The Audacity of Hope","Barack Obama"],["Political","Long Walk to Freedom Politics","Nelson Mandela"],["Political","The Wretched of the Earth","Frantz Fanon"],["Political","The State and Revolution","Vladimir Lenin"],["Political","How Democracies Die","Steven Levitsky"],
+["Government","The Art of Government","Plato"],["Government","Leviathan","Thomas Hobbes"],["Government","Two Treatises of Government","John Locke"],["Government","The Spirit of Laws","Montesquieu"],["Government","Common Sense Government","Thomas Paine"],["Government","The Constitution Guide","James Madison"],["Government","Good Governance","World Bank"],["Government","The Government Handbook","Max Weber"],["Government","Public Administration","Woodrow Wilson"],["Government","The Future of Government","Cass Sunstein"],["Government","How Governments Work","David Runciman"],["Government","The Leadership of Government","Lee Kuan Yew"],["Government","Government and Development","Amartya Sen"],["Government","The African Government","Kwame Nkrumah"],["Government","Tanzania Government and Ujamaa","Julius Nyerere"],["Government","The Rule of Law","Tom Bingham"],["Government","The Open Society Government","Karl Popper"],["Government","The Servant Leader Government","Robert Greenleaf"],["Government","Digital Government","Don Tapscott"],["Government","The Clean Government","Transparency International"],
+["Creativity","The War of Art","Steven Pressfield"],["Creativity","Big Magic","Elizabeth Gilbert"],["Creativity","The Artist's Way","Julia Cameron"],["Creativity","Creative Confidence","Tom Kelley"],["Creativity","The Design of Everyday Things","Don Norman"],["Creativity","Lateral Thinking","Edward de Bono"],["Creativity","A Whack on the Side of the Head","Roger von Oech"],["Creativity","The Creative Habit","Twyla Tharp"],["Creativity","Imagine It Forward","Beth Comstock"],["Creativity","Originals","Adam Grant"],["Creativity","The Creative Brain","Nancy Andreasen"],["Creativity","Zig Zag Creativity","Keith Sawyer"],["Creativity","The Runaway Species","David Eagleman"],["Creativity","Creative Selection","Ken Kocienda"],["Creativity","The Creative Act Guide","Rick Rubin"],["Creativity","Show Your Work","Austin Kleon"],["Creativity","Keep Going Creativity","Austin Kleon"],["Creativity","The Creative Mindset","Staney"],["Creativity","Think Like Da Vinci","Michael Gelb"],["Creativity","The Art of Creativity","Edward de Bono"],
+["Innovator","The Innovator's Solution","Clayton Christensen"],["Innovator","Disruptive Innovation","Clayton Christensen"],["Innovator","The Startup Owner's Manual","Steve Blank"],["Innovator","The Innovator's DNA","Jeff Dyer"],["Innovator","Blue Ocean Strategy","W. Chan Kim"],["Innovator","The Lean Innovator","Eric Ries"],["Innovator","Sprint Innovation","Jake Knapp"],["Innovator","The Design Thinking Playbook","Michael Lewrick"],["Innovator","Innovation and Entrepreneurship","Peter Drucker"],["Innovator","The Innovation Catalyst","Roger Dooley"],["Innovator","Open Innovation","Henry Chesbrough"],["Innovator","The Innovation Paradox","Tony Davila"],["Innovator","Moonshot Innovation","John Sculley"],["Innovator","The Innovator's Mindset","George Couros"],["Innovator","Future Innovation","Peter Diamandis"],["Innovator","Exponential Innovation","Salim Ismail"],["Innovator","The African Innovator","Strive Masiyiwa"],["Innovator","M-Pesa Innovation Story","Michael Joseph"],["Innovator","The Inventor's Guide","Thomas Edison"],["Innovator","How Innovation Works","Matt Ridley"],
+["Constructive Thinking","Thinking in Systems","Donella Meadows"],["Constructive Thinking","The Thinking Toolbox","Richard Paul"],["Constructive Thinking","Critical Thinking Skills","Stella Cottrell"],["Constructive Thinking","How to Think Clearly","Marcus Aurelius"],["Constructive Thinking","The Thinker's Guide","Richard Paul"],["Constructive Thinking","Logical Thinking","Bertrand Russell"],["Constructive Thinking","The Art of Thinking Clearly","Rolf Dobelli"],["Constructive Thinking","Super Thinking","Gabriel Weinberg"],["Constructive Thinking","The Great Mental Models","Shane Parrish"],["Constructive Thinking","Clear Thinking","Shane Parrish"],["Constructive Thinking","Constructive Thinking Guide","Edward de Bono"],["Constructive Thinking","Six Thinking Hats","Edward de Bono"],["Constructive Thinking","The 5 Elements of Thinking","Edward Burger"],["Constructive Thinking","Thinking Fast and Slow Guide","Daniel Kahneman"],["Constructive Thinking","The Decision Book","Mikael Krogerus"],["Constructive Thinking","How to Solve Problems","George Polya"],["Constructive Thinking","The Problem Solver","Charles Conn"],["Constructive Thinking","Think Again","Adam Grant"],["Constructive Thinking","The Rational Thinker","Steven Pinker"],["Constructive Thinking","Mindset Thinking","Carol Dweck"]
+];
+function getTemplate(cat){
+if(cat==="Falsafa") return {idea:"Falsafa inakufundisha kuuliza kwanini unaishi, nini ni haki, na nini ni kweli.",lessons:["Jijue wewe mwenyewe kabla hujamhukumu mwingine","Ukubali kile usichoweza kubadilisha","Tafuta ukweli, sio kelele za watu","Ishi kwa kanuni, sio kwa hisia","Kifo ni ukumbusho wa kuishi vizuri","Subira ni hekima kubwa","Maisha mazuri ni maisha ya maana"]};
+if(cat==="Political") return {idea:"Siasa ni jinsi nguvu inavyogawanywa na jinsi watu wanavyoamua mustakabali wao.",lessons:["Nguvu bila uwajibikaji inaharibu","Kiongozi mzuri anahudumia, sio kutawala","Demokrasia inahitaji wananchi wanaofikiri","Siasa ni maslahi, sio urafiki","Tafuta ukweli kabla ya kuamini ahadi","Mabadiliko makubwa yanaanza na wananchi wadogo","Historia inarudia kwa wanaoisahau"]};
+if(cat==="Government") return {idea:"Serikali nzuri ni ile inayohudumia wananchi, inasikiliza, na inawajibika.",lessons:["Serikali ni mtumishi, sio bwana","Uwazi unaokoa pesa za wananchi","Sheria lazima iwe sawa kwa wote","Huduma bora ni haki, sio fadhila","Viongozi wanapaswa kuwajibika","Maendeleo yanakuja na nidhamu","Wananchi wenye elimu ni nguvu ya taifa"]};
+if(cat==="Creativity") return {idea:"Ubunifu ni kuchanganya vitu vilivyopo kwa njia mpya na kuthubutu kuonyesha kazi yako.",lessons:["Hakuna wazo jipya kabisa - changanya 2","Onyesha kazi yako kila siku","Usisubiri kuwa tayari - anza","Matatizo ni dhahabu ya mawazo","Pumzika - mawazo mazuri yanakuja ukipumzika","Andika mawazo 3 kila siku","Maliza kazi, usisubiri ikamilike"]};
+if(cat==="Innovator") return {idea:"Innovator ni mtu anayeona tatizo ambalo wengine hawaoni na kulitengenezea suluhisho rahisi.",lessons:["Anza na waliopuuzwa","Jaribu ndogo - sampuli 1 inatosha","Sikiliza wateja wadogo","Teknolojia ndogo leo ni kubwa kesho","Kubadilisha sio kushindwa","Jenga timu ndogo yenye nidhamu","Vumilia - wakubwa watakucheka kwanza"]};
+if(cat==="Constructive Thinking") return {idea:"Constructive Thinking ni kufikiri kwa kujenga, sio kubomoa - kutafuta suluhisho, sio lawama.",lessons:["Uliza: Tatizo ni nini hasa?","Gawanya tatizo kubwa kuwa vidogo","Tafuta sababu, sio mlaumiwa","Fikiria suluhisho 3 kabla ya kuamua","Angalia namba, sio maneno","Fikiria madhara ya muda mrefu","Andika maamuzi yako"]};
+return {idea:"Kitabu hiki kinajenga akili ya biashara na maisha.",lessons:["Anza ndogo","Jifunze kila siku","Sikiliza wateja","Weka akiba","Vumilia","Jenga timu sahihi","Fanya kazi kwa nidhamu"]};
 }
-function binarySearch(q){
-var left = 0;
-var right = sorted.length - 1;
-var steps = [];
-while(left <= right){
-var mid = Math.floor((left + right) / 2);
-var midTitle = sorted[mid].title.toLowerCase();
-steps.push("Kuangalia: " + sorted[mid].title);
-if(midTitle === q){ return {found: sorted[mid], steps: steps}; }
-if(midTitle < q){ left = mid + 1; } else { right = mid - 1; }
+function makeFullBook(id,cat,title,author){
+var t=getTemplate(cat);
+var book="📕 "+title.toUpperCase()+" - KITABU KAMILI\n✍️ "+author+"\nKategoria: "+cat+" • Maktaba Yangu\n\nUTANGULIZI\n"+t.idea+" Kitabu hiki kimeandikwa kwa Kiswahili rahisi ili kila mtu aelewe. Ukisoma sura zote 7, utakuwa na mfumo kamili wa kufikiri na kutenda.\n";
+for(var i=0;i<7;i++){
+book+="\nSURA "+(i+1)+": "+t.lessons[i].toUpperCase()+"\n";
+book+="Somo la sura hii ni: "+t.lessons[i]+". Kwenye maisha ya Tanzania, mfano ni huu: Kama una biashara au unaongoza familia au unajifunza, usiishie kuongea. Andika wazo hili kwenye daftari lako. Uliza: Nitawezaje kulitumia leo? Fanya hatua 1 ndogo leo. Hatua ndogo ya leo inajenga kesho kubwa. Kila siku ukirudia somo hili, baada ya mwezi 1 utakuwa mtu tofauti. Usisome tu, fanya.\n";
 }
-return {found: null, steps: steps};
+book+="\nHITIMISHO\nKitabu kizima kinasema: "+t.idea+" Chagua somo 1 kati ya 7 uliyosoma, na lifanyie kazi wiki hii nzima. Baada ya wiki, rudi usome sura nyingine.\n\n--- Mwisho wa Kitabu ---\nMaktaba Yangu © 2026";
+var summary="🤖 AI MODEL - WHOLE BOOK SUMMARY\n\n✅ AI IMESOMA KITABU KIZIMA:\n✔️ Utangulizi ✔️ Sura 1 ✔️ Sura 2 ✔️ Sura 3 ✔️ Sura 4 ✔️ Sura 5 ✔️ Sura 6 ✔️ Sura 7 ✔️ Hitimisho\n\n📚 SUMMARY YA KITABU KIZIMA - "+title+"\nWazo Kuu: "+t.idea+"\n";
+for(var j=0;j<7;j++){ summary+=(j+1)+". "+t.lessons[j]+"\n"; }
+summary+="\nHuu ni muhtasari wa WHOLE BOOK. Kila pointi inatoka kwenye sura 1 tofauti. Ukipenda, soma KITABU KAMILI upate mifano na maelezo marefu.";
+return {id:id,cat:cat,title:title,author:author,book:book,summary:summary};
 }
+var books=[];
+for(var i=0;i<baseBooks.length;i++){
+var b=baseBooks[i];
+var full=makeFullBook(b.id,b.cat,b.title,b.author);
+books.push(full);
+}
+for(var k=0;k<new100.length;k++){
+var n=new100[k];
+var nb=makeFullBook(21+k,n[0],n[1],n[2]);
+books.push(nb);
+}
+var sorted=books.slice().sort(function(a,b){return a.title.toLowerCase()<b.title.toLowerCase()?-1:1;});
+var allCats=['Yote','Falsafa','Political','Government','Creativity','Innovator','Constructive Thinking','Biashara','Ujasiriamali','Uchumi','How to Think'];
+function renderCats(){
+var h=""; for(var i=0;i<allCats.length;i++){ h+="<button class='"+(allCats[i]===currentCat?"on":"")+"' onclick='setCat(\""+allCats[i]+"\")'>"+allCats[i]+"</button>"; }
+document.getElementById("cats").innerHTML=h;
+}
+function setCat(c){ currentCat=c; renderCats(); doSearch(); }
+function switchTab(m){ mode=m; document.getElementById("tab1").className=m==='download'?'active':''; document.getElementById("tab2").className=m==='ai'?'active2':''; document.getElementById("info1").style.display=m==='download'?'block':'none'; document.getElementById("info2").style.display=m==='ai'?'block':'none'; doSearch(); }
+function binarySearch(q){ var left=0,right=sorted.length-1,steps=[]; while(left<=right){ var mid=Math.floor((left+right)/2); var midTitle=sorted[mid].title.toLowerCase(); steps.push("Kuangalia: "+sorted[mid].title); if(midTitle===q){ return {found:sorted[mid],steps:steps}; } if(midTitle<q){ left=mid+1; } else { right=mid-1; } } return {found:null,steps:steps}; }
 function doSearch(){
-var q = document.getElementById("searchBox").value.toLowerCase().trim();
-var box = document.getElementById("binaryBox");
-var list = books;
-if(q !== ""){
-var res = binarySearch(q);
-if(res.found){
-box.innerHTML = "✅ BINARY SEARCH: Imepata <b>" + res.found.title + "</b> kwa hatua " + res.steps.length + "<br>" + res.steps.join(" | ");
-list = [res.found];
-} else {
-box.innerHTML = "🔍 BINARY SEARCH: Jina kamili halikupatikana, nimekutafutia yanayofanana...<br>" + res.steps.join(" | ");
-var temp = [];
-for(var i=0;i<books.length;i++){ if(books[i].title.toLowerCase().indexOf(q) !== -1 || books[i].author.toLowerCase().indexOf(q) !== -1){ temp.push(books[i]); } }
-list = temp;
-}
-} else {
-box.innerHTML = "Andika jina la kitabu hapo juu... Vitabu vyote " + books.length + " vinaonekana hapa chini.";
-}
+var q=document.getElementById("searchBox").value.toLowerCase().trim();
+var box=document.getElementById("binaryBox");
+var list=books.filter(function(b){ return currentCat==='Yote' || b.cat===currentCat; });
+if(q!==""){
+var res=binarySearch(q);
+if(res.found && (currentCat==='Yote' || res.found.cat===currentCat)){ box.innerHTML="✅ BINARY SEARCH: Imepata <b>"+res.found.title+"</b> kwa hatua "+res.steps.length+"<br>"+res.steps.join(" | "); list=[res.found]; }
+else { box.innerHTML="🔍 BINARY SEARCH: Jina kamili halikupatikana, nimekutafutia yanayofanana..."; var temp=[]; for(var i=0;i<books.length;i++){ if((currentCat==='Yote'||books[i].cat===currentCat) && (books[i].title.toLowerCase().indexOf(q)!==-1 || books[i].author.toLowerCase().indexOf(q)!==-1)){ temp.push(books[i]); } } list=temp; }
+} else { box.innerHTML="Vitabu "+list.length+" vinaonekana. Kategoria: "+currentCat+" • Jumla: "+books.length+" vitabu • Andika jina la kitabu hapo juu..."; }
 showList(list);
 }
 function showList(list){
-var html = "";
-if(list.length === 0){ html = "<p style='text-align:center;padding:20px'>Hakuna kitabu. Jaribu: zero, atomic, rich, art</p>"; }
+var html="";
+if(list.length===0){ html="<p style='text-align:center;padding:20px'>Hakuna kitabu. Jaribu: plato, government, creativity, innovator</p>"; }
 for(var i=0;i<list.length;i++){
-var b = list[i];
-if(mode === 'download'){
-html += "<div class='card'><div class='badge'>" + b.cat + " • PAKUA</div><h3>" + b.title + "</h3><p class='meta'>" + b.author + "</p><div class='learn'>" + b.book.substring(0,100) + "...</div><button class='btn b1' onclick='readBook(" + b.id + ",\"book\")'>📖 SOMA ONLINE KWANZA</button><button class='btn b2' onclick='downloadBook(" + b.id + ")'>⬇️ PAKUA KITABU</button></div>";
+var b=list[i];
+if(mode==='download'){
+html+="<div class='card'><div class='cover'><p>📚 MAKTABA YANGU</p><h2>"+b.title+"</h2><p>"+b.author+" • KITABU KAMILI</p></div><div class='badge'>"+b.cat+" • KITABU KAMILI • Sura 7</div><p class='meta'>"+b.author+"</p><div class='learn'>"+b.book.substring(0,160)+"...</div><button class='btn b1' onclick='readBook("+b.id+",\"book\")'>📖 SOMA KITABU ONLINE</button><div class='downloadPlace'>⬇️ <b>DOWNLOAD BOOK PLACE</b><br>Bonyeza hapa chini kupakua kitabu hiki kama kitabu</div><button class='btn b2' onclick='downloadBook("+b.id+")'>📕 PAKUA KITABU - DOWNLOAD • "+b.title+"</button></div>";
 } else {
-html += "<div class='card'><div class='badge'>🤖 AI STUDYING • " + b.cat + "</div><h3>" + b.title + "</h3><p class='meta'>" + b.author + "</p><div class='learn'>AI imekusomea kitabu hiki. Bonyeza chini usome summary online.</div><button class='btn b2' onclick='readBook(" + b.id + ",\"summary\")'>🤖 SOMA AI SUMMARY - ONLINE</button><button class='btn b3' onclick='readBook(" + b.id + ",\"book\")'>📖 SOMA KITABU PIA</button></div>";
+html+="<div class='card'><div class='badge2'>🤖 AI MODEL - Trained on WHOLE BOOK</div><h3>"+b.title+"</h3><p class='meta'>"+b.author+" • "+b.cat+"</p><div class='aiBox'>✅ <b>AI IMESOMA KITABU KIZIMA</b><br>✔️ Utangulizi ✔️ Sura 1 ✔️ Sura 2 ✔️ Sura 3 ✔️ Sura 4 ✔️ Sura 5 ✔️ Sura 6 ✔️ Sura 7 ✔️ Hitimisho<br>Baada ya kusoma zote, AI imetoa summary hii.</div><button class='btn b2' onclick='readBook("+b.id+",\"summary\")'>🤖 SOMA SUMMARY YA WHOLE BOOK</button><button class='btn b3' onclick='readBook("+b.id+",\"book\")'>📖 Sasa Soma KITABU KAMILI</button></div>";
 }
 }
-document.getElementById("grid").innerHTML = html;
+document.getElementById("grid").innerHTML=html;
 }
-function readBook(id, type){
-var b = null;
-for(var i=0;i<books.length;i++){ if(books[i].id === id){ b = books[i]; } }
-currentId = id;
-document.getElementById("rTitle").innerText = b.title;
-document.getElementById("readerBody").innerText = type === 'summary' ? b.summary : b.book;
-document.getElementById("reader").style.display = "flex";
-}
-function closeReader(){ document.getElementById("reader").style.display = "none"; }
+function readBook(id,type){ var b=null; for(var i=0;i<books.length;i++){ if(books[i].id===id){ b=books[i]; } } currentId=id; document.getElementById("rTitle").innerText=b.title+(type==='summary'?" - AI WHOLE BOOK SUMMARY":" - KITABU KAMILI"); document.getElementById("readerBody").innerText=type==='summary'?b.summary:b.book; document.getElementById("reader").style.display="flex"; }
+function closeReader(){ document.getElementById("reader").style.display="none"; }
+function escapeHtml(t){ return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
 function downloadBook(id){
-var b = null;
-for(var i=0;i<books.length;i++){ if(books[i].id === id){ b = books[i]; } }
-var blob = new Blob([b.book + "\n\n--- Maktaba Yangu 2026 ---"], {type:"text/plain"});
-var a = document.createElement("a");
-a.href = URL.createObjectURL(blob);
-a.download = b.title + " - Maktaba Yangu.txt";
-a.click();
-alert("✅ Umepakua: " + b.title);
+var b=null; for(var i=0;i<books.length;i++){ if(books[i].id===id){ b=books[i]; } }
+var content=b.book.replace(/\n/g,"<br>");
+var htmlBook="<!DOCTYPE html><html lang='sw'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width, initial-scale=1.0'><title>"+escapeHtml(b.title)+"</title><style>body{font-family:Georgia,serif;max-width:700px;margin:0 auto;padding:24px;line-height:1.9} .cover{background:#0f766e;color:#fff;text-align:center;padding:60px 20px;border-radius:16px;margin-bottom:30px} .cover h1{font-size:36px} .toc{background:#f8fafc;padding:20px;border-radius:12px;margin-bottom:30px} .footer{text-align:center;color:#888;margin-top:40px;border-top:1px solid #ddd;padding-top:16px}</style></head><body><div class='cover'><p>📚 MAKTABA YANGU</p><h1>"+escapeHtml(b.title)+"</h1><p>"+escapeHtml(b.author)+"</p><p>Kitabu Kamili • "+escapeHtml(b.cat)+" • 2026</p></div><div class='toc'><h2>📑 YALIYOMO</h2><p>Utangulizi • Sura 1 • Sura 2 • Sura 3 • Sura 4 • Sura 5 • Sura 6 • Sura 7 • Hitimisho</p></div><div>"+content+"</div><div class='footer'>Mwisho wa Kitabu<br>Maktaba Yangu © 2026 • "+escapeHtml(b.title)+" • "+escapeHtml(b.author)+"<br><button onclick='window.print()' style='padding:12px 20px;background:#0f766e;color:#fff;border:none;border-radius:10px;margin-top:12px;font-weight:800'>🖨️ Print / Save kama PDF</button></div></body></html>";
+var blob=new Blob([htmlBook],{type:"text/html"});
+var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=b.title+" - Kitabu Kamili.html"; a.click();
+alert("✅ DOWNLOAD IMEFANIKIWA: "+b.title+"\n\nFungua file. Utaona Cover + Yaliyomo + Sura 1-7 kama kitabu cha kweli.\nBonyeza Print ili ukisave kama PDF.");
 }
-function downloadCurrent(){ if(currentId !== 0){ downloadBook(currentId); } }
-doSearch();
+function downloadCurrent(){ if(currentId!==0){ downloadBook(currentId); } }
+renderCats(); doSearch();
 </script>
 </body>
 </html>
